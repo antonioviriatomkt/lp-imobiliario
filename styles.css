@@ -133,7 +133,7 @@ h3 { font-size: 20px; line-height: 1.3; }
 /* ---------- secções ---------- */
 .sec { padding: var(--s-section) 0 0; }
 .sec--band { padding-inline: var(--gut); }
-.band { position: relative; max-width: 1400px; margin: 0 auto; border-radius: var(--r-lg); background: var(--grad-principal); padding: var(--s-panel) 0; overflow: hidden; }
+.band { max-width: 1400px; margin: 0 auto; border-radius: var(--r-lg); background: var(--grad-principal); padding: var(--s-panel) 0; overflow: hidden; }
 .sec--last { padding-bottom: var(--s-section); }
 .sec__head { margin: 0 auto var(--s-xl); max-width: 760px; text-align: center; }
 .sec__foot { margin-top: var(--s-xl); display: flex; flex-direction: column; gap: var(--s-md); align-items: center; text-align: center; }
@@ -192,7 +192,7 @@ h3 { font-size: 20px; line-height: 1.3; }
 .faq details[open] summary::after { transform: rotate(0); }
 .faq details p { padding: 0 var(--s-md) var(--s-md); color: var(--ink-2); font-size: 16px; max-width: 640px; }
 
-.final { position: relative; overflow: hidden; max-width: 1400px; margin-inline: max(var(--gut), calc((100vw - 1400px) / 2)); border-radius: var(--r-lg); background: var(--grad-principal); padding: var(--s-panel) var(--pad); }
+.final { max-width: 1400px; margin-inline: max(var(--gut), calc((100vw - 1400px) / 2)); border-radius: var(--r-lg); background: var(--grad-principal); padding: var(--s-panel) var(--pad); }
 /* conteúdo dos painéis alinhado à mesma coluna das secções (.wrap) */
 .final__in { max-width: calc(var(--max) - 2 * var(--pad)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-xl); align-items: center; }
 .final__copy h2 { margin-bottom: var(--s-md); }
@@ -207,42 +207,30 @@ h3 { font-size: 20px; line-height: 1.3; }
 .mobilecta { display: none; }
 
 /* ---------- movimento ---------- */
-/* Fundo vivo dos painéis: a "respiração" do gradiente do site viriato.com.pt,
+/* Fundo azul-noite vivo: a "respiração" do gradiente do site viriato.com.pt,
    em versão mais fluida. Três propriedades (translate, rotate, scale) com durações
    diferentes, por isso o desenho nunca se repete; só transform, barato para a GPU. */
-.hero__panel, .band, .final { isolation: isolate; }
-.hero__panel > *, .band > *, .final > * { position: relative; z-index: 1; }
-.hero__panel::before, .band::before, .final::before {
-  content: ""; position: absolute; inset: -35%; z-index: 0; pointer-events: none;
+body::before {
+  content: ""; position: fixed; inset: -30%; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(28% 24% at 30% 38%, rgba(77, 51, 104, .95), transparent 70%),
-    radial-gradient(24% 30% at 70% 30%, rgba(51, 73, 93, .9), transparent 72%),
-    radial-gradient(20% 18% at 62% 68%, rgba(162, 229, 235, .16), transparent 70%),
-    radial-gradient(26% 22% at 38% 70%, rgba(20, 42, 68, .9), transparent 70%);
-  filter: blur(40px); opacity: .85; mix-blend-mode: screen;
-  animation: flow-move 37s cubic-bezier(.45, 0, .55, 1) infinite alternate,
-             flow-turn 53s cubic-bezier(.45, 0, .55, 1) infinite alternate,
-             flow-size 29s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+    radial-gradient(26% 22% at 28% 34%, rgba(77, 51, 104, .9), transparent 70%),
+    radial-gradient(22% 28% at 72% 28%, rgba(51, 73, 93, .85), transparent 72%),
+    radial-gradient(18% 16% at 64% 70%, rgba(162, 229, 235, .14), transparent 70%),
+    radial-gradient(24% 20% at 36% 72%, rgba(20, 42, 68, .95), transparent 70%);
+  filter: blur(60px);
+  animation: flow-move 14s cubic-bezier(.45, 0, .55, 1) infinite alternate,
+             flow-turn 21s cubic-bezier(.45, 0, .55, 1) infinite alternate,
+             flow-size 11s cubic-bezier(.45, 0, .55, 1) infinite alternate;
   will-change: transform;
 }
-/* grelha fina, quase invisível, que dá o lado técnico */
-.hero__panel::after, .band::after, .final::after {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
-  background-size: 56px 56px; background-position: center;
-  -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 75%);
-          mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 75%);
-}
-.band::before { animation-delay: -12s, -20s, -7s; }
-.final::before { animation-delay: -25s, -38s, -15s; }
-@keyframes flow-move { 0% { translate: -6% -4%; } 33% { translate: 5% -7%; } 66% { translate: -3% 6%; } 100% { translate: 7% 3%; } }
-@keyframes flow-turn { 0% { rotate: -14deg; } 100% { rotate: 22deg; } }
-@keyframes flow-size { 0% { scale: 1; } 50% { scale: 1.22; } 100% { scale: .94; } }
+@keyframes flow-move { 0% { translate: -12% -8%; } 33% { translate: 10% -12%; } 66% { translate: -8% 12%; } 100% { translate: 12% 6%; } }
+@keyframes flow-turn { 0% { rotate: -25deg; } 100% { rotate: 30deg; } }
+@keyframes flow-size { 0% { scale: .9; } 50% { scale: 1.35; } 100% { scale: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .case img { transition: none; }
-  .hero__panel::before, .band::before, .final::before { animation: none; }
+  body::before { animation: none; }
 }
 
 /* ---------- responsivo ---------- */
