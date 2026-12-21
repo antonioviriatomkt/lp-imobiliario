@@ -111,6 +111,24 @@
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && video) { video.removeAttribute('autoplay'); video.pause(); }
 
+  // ---------- Prova: o mosaico afasta-se (escala 1 → 0,5) enquanto a secção passa ----------
+  const proofTrack = document.querySelector('.proof__track');
+  const grid = document.querySelector('.proof__grid');
+  if (proofTrack && grid && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const step = () => {
+      ticking = false;
+      const r = proofTrack.getBoundingClientRect();
+      const run = r.height - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / run));
+      const e = 1 - Math.pow(1 - p, 2); // ease-out
+      grid.style.setProperty('--k', (1 - e * 0.5).toFixed(4));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(step); } }, { passive: true });
+    addEventListener('resize', step);
+    step();
+  }
+
   // ---------- WhatsApp ----------
   document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track('whatsapp_click', { where: a.dataset.track })));
 
