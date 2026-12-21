@@ -114,7 +114,6 @@
   // ---------- Prova: o mosaico afasta-se (escala 1 → --kend) enquanto a secção passa ----------
   const proofTrack = document.querySelector('.proof__track');
   const grid = document.querySelector('.proof__grid');
-  const stick = document.querySelector('.proof__stick');
   if (proofTrack && grid && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
     const step = () => {
@@ -125,7 +124,6 @@
       const e = 1 - Math.pow(1 - p, 2); // ease-out
       const kEnd = parseFloat(getComputedStyle(proofTrack).getPropertyValue('--kend')) || .5;
       grid.style.setProperty('--k', (1 - e * (1 - kEnd)).toFixed(4));
-      stick.style.setProperty('--p', e.toFixed(4)); // escurece o mosaico para o título continuar legível
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(step); } }, { passive: true });
     addEventListener('resize', step);
