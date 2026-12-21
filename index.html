@@ -31,8 +31,8 @@
   <div class="topbar__in">
     <a class="logo" href="#topo" aria-label="Viriato"><svg><use href="#logo"/></svg></a>
     <div class="topbar__ctas">
-      <a class="btn btn--ghost btn--caps hide-sm" href="#proposta">Pedir proposta</a>
-      <a class="btn btn--light btn--caps" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20tenho%20um%20empreendimento%20para%20lan%C3%A7ar." target="_blank" rel="noopener" data-track="whatsapp_topbar"><svg class="ico"><use href="#wa"/></svg>WhatsApp</a>
+      <a class="btn btn--ghost btn--caps btn--wa" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20tenho%20um%20empreendimento%20para%20lan%C3%A7ar." target="_blank" rel="noopener" data-track="whatsapp_topbar" aria-label="Falar por WhatsApp"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg><span class="hide-sm">WhatsApp</span></a>
+      <a class="btn btn--light btn--caps" href="#proposta">Pedir proposta</a>
     </div>
   </div>
 </header>
@@ -52,10 +52,11 @@
         <figure class="vsl reveal">
           <div class="vsl__frame">
             <!-- VSL: quando o corte de 2–3 min estiver pronto, trocar o src abaixo (e o poster). Até lá, passa o reel de obra. -->
-            <video id="vsl" playsinline muted loop autoplay preload="metadata" poster="/assets/img/villa-heaven.webp">
+            <video id="vsl" playsinline muted loop autoplay preload="metadata" poster="/assets/img/reel-poster.webp">
+              <source src="/assets/video/reel-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
               <source src="/assets/video/reel.mp4" type="video/mp4">
             </video>
-            <button class="vsl__play" type="button" aria-label="Ver o vídeo com som">
+            <button class="vsl__play" type="button" aria-label="Ver o vídeo">
               <span class="vsl__disc"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
             </button>
           </div>
@@ -262,13 +263,13 @@
       <legend class="sr-only">Os seus contactos</legend>
       <label class="fld"><span>Nome</span><input name="nome" type="text" autocomplete="name" required></label>
       <label class="fld"><span>Empresa</span><input name="empresa" type="text" autocomplete="organization" required></label>
-      <label class="fld"><span>Email profissional</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="fld"><span>Email profissional</span><input name="email" type="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+"></label>
       <label class="fld"><span>Telefone / WhatsApp <em>opcional</em></span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel"></label>
       <label class="chk"><input type="checkbox" name="rgpd" required><span>Aceito que a Viriato use estes dados para responder ao meu pedido.</span></label>
       <button class="btn btn--light btn--block" type="submit">Pedir proposta<svg class="ico"><use href="#arrow"/></svg></button>
     </fieldset>
 
-    <div class="pform__done" hidden>
+    <div class="pform__done" role="status" tabindex="-1" hidden>
       <p class="pform__title">Pedido recebido.</p>
       <p class="muted">Obrigado. Recebe um plano de lançamento com âmbito, prazos e orçamento. Respondemos em 24 horas.</p>
     </div>
