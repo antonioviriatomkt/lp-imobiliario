@@ -111,9 +111,10 @@
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && video) { video.removeAttribute('autoplay'); video.pause(); }
 
-  // ---------- Prova: o mosaico afasta-se (escala 1 → 0,5) enquanto a secção passa ----------
+  // ---------- Prova: o mosaico afasta-se (escala 1 → 0,28) enquanto a secção passa ----------
   const proofTrack = document.querySelector('.proof__track');
   const grid = document.querySelector('.proof__grid');
+  const stick = document.querySelector('.proof__stick');
   if (proofTrack && grid && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
     const step = () => {
@@ -122,7 +123,8 @@
       const run = r.height - innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / run));
       const e = 1 - Math.pow(1 - p, 2); // ease-out
-      grid.style.setProperty('--k', (1 - e * 0.5).toFixed(4));
+      grid.style.setProperty('--k', (1 - e * 0.72).toFixed(4));
+      stick.style.setProperty('--p', e.toFixed(4)); // escurece o mosaico para o título continuar legível
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(step); } }, { passive: true });
     addEventListener('resize', step);
