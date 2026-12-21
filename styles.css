@@ -131,6 +131,8 @@ h3 { font-size: 20px; line-height: 1.3; }
 .pform__done .pform__title { margin-bottom: 0; }
 /* ---------- secções ---------- */
 .sec { padding: var(--s-section) 0 0; }
+.sec--band { padding-inline: var(--gut); }
+.band { max-width: 1400px; margin: 0 auto; border-radius: var(--r-lg); background: var(--grad-principal); padding: var(--s-panel) 0; overflow: hidden; }
 .sec--last { padding-bottom: var(--s-section); }
 .sec__head { margin: 0 auto var(--s-xl); max-width: 760px; text-align: center; }
 .sec__foot { margin-top: var(--s-xl); display: flex; flex-wrap: wrap; gap: var(--s-md); align-items: center; justify-content: space-between; }
@@ -225,7 +227,8 @@ h3 { font-size: 20px; line-height: 1.3; }
 }
 @media (max-width: 760px) {
   :root { --s-md: 16px; --s-lg: 24px; --s-xl: 32px; --s-panel: 40px; --s-section: 80px; --pad: 16px; }
-  .wrap { padding-inline: calc(var(--gut) + var(--pad)); } /* mesma coluna que o conteúdo dos painéis */
+  .wrap { padding-inline: calc(var(--gut) + var(--pad)); }
+  .band .wrap { padding-inline: var(--pad); } /* mesma coluna que o conteúdo dos painéis */
   body { font-size: 16px; }
   .foot { padding-bottom: calc(var(--s-xl) + 66px); } /* espaço para o CTA fixo */
   .hide-sm { display: none; }
