@@ -1,68 +1,18 @@
 # lp-imobiliario
 
-Página de **imobiliário** da Viriato — comprador-alvo: o **promotor**. PT-PT.
-Ficheiro único, sem build: `index.html` + `dados.js` + `media/`.
+Landing page da oferta de imobiliário da Viriato (Launch · Growth · Experience). PT-PT, comprador-alvo: o promotor.
+Estática, sem build: `index.html` + `styles.css` + `script.js` + `assets/`. Deploy na Vercel (`vercel.json`).
 
-Ao ar: <https://viriato-prototipo-imobiliario.vercel.app> (projeto Vercel
-`viriato-prototipo-imobiliario`, `noindex` por omissão).
+- **Estilo:** tokens do site ao vivo (`reference/2026-website-styles`, viriato.com.pt): DM Sans, fundo `rgb(11,18,32)`,
+  gradientes `--grad-principal` e `--grad-orbes`, cantos 15/25 px, botões em pílula.
+- **Estrutura e copy:** documento «Viriato real estate LP: structure and copy proposal» (11 blocos; 1–5 página core, 6–11 página extendida).
+- **Formulário:** dois passos, 4 campos cada; o passo 2 qualifica (frações + data de lançamento). Envia JSON para
+  `ENDPOINT` em `script.js`; vazio = só mostra a confirmação. Guarda UTMs e click IDs. Eventos no `dataLayer`:
+  `form_start`, `form_step2`, `generate_lead`, `vsl_play`, `whatsapp_click`.
+- **VSL:** enquanto o corte de 2–3 min não existe, o leitor passa `assets/video/reel.mp4`. Trocar o `src` e o `poster` em `index.html`.
+- `noindex` ligado (meta + cabeçalho) até ir para o domínio final.
 
-## ⚠️ Duas páginas, e não se fundem
-
-| | `index.html` | `lp-en.html` |
-|---|---|---|
-| O que é | Protótipo da **página de setor permanente** (`/setores/imobiliario`, v0.2) | **Landing da campanha paga**, Alemanha, inglês |
-| Tráfego | Orgânico e referência | Só pago — Google Search DE + Meta DE |
-| Navegação | Completa, três vistas, barra de salto | Nenhuma. Um só caminho |
-| CTA | Formulário de diagnóstico | WhatsApp (primário) + chamada de diagnóstico |
-| Tiers | Três perfis de promotor | Não tem — demasiado para uma LP |
-| Índice | Indexável | `noindex, nofollow` |
-
-Atacam os mesmos termos: se as duas ficarem indexadas, canibalizam-se. Daí o
-`noindex` na LP, reforçado pelo cabeçalho que o `publicar.sh` escreve.
-
-A instância **PT-PT ainda não existe** e é a próxima coisa a fazer — sem ela o
-Meta·Portugal, que é ~40% do orçamento do imobiliário, não tem onde aterrar.
-
-Contexto e decisões no vault: `WORK/Clients/Viriato/` →
-`decisions/2026-07-28-estrutura-pagina-imobiliario.md`,
-`decisions/2026-08-13-estrutura-lp-imobiliario-campanha.md`,
-`paid-advertising/imobiliario-pt-de-campaign.md` e
-`tasks/propor-landing-pages-campanhas.md`.
-
-## Estrutura
-
-| Ficheiro | O que é |
-|---|---|
-| `index.html` | Página de setor — markup, estilos e comportamento |
-| `lp-en.html` | Landing de campanha EN — idem, e partilha o `dados.js` |
-| `dados.js` | Conteúdo: `SETOR` (o hero) + `PROJETOS` (os empreendimentos) |
-| `SPEC.md` | Especificação da página de setor. ⚠️ §7 descreve o tema escuro de 2027; a página está em «papel» desde 11/08 e a spec ainda não foi atualizada |
-| `tokens-papel.html` | Referência visual do sistema de tokens em uso |
-| `publicar.sh` | Monta a pasta de deploy a partir do `dados.js` e publica na Vercel |
-| `media/*.sh` | Geradores: novo projeto, recortes canónicos, entradas do `dados.js` |
-
-## Publicar
-
-```bash
-./publicar.sh          # pré-visualização, URL descartável
-./publicar.sh --prod   # produção
-```
-
-O script não sobe a pasta: lê o `dados.js`, copia **só os ficheiros que ele
-referencia** para uma pasta temporária e publica essa. O que não estiver
-referenciado fica em terra por omissão.
-
-## O que não está no repositório
-
-A pasta `media/` em disco pesa ~530 MB; aqui estão ~45 MB. A diferença são os
-**originais que alimentam os geradores** — renders a 20 MB, masters de brochura,
-o reel do hero em 30 MB. São entrada, não saída, e vivem no Dropbox:
-
-```
-~/Library/CloudStorage/Dropbox/WORK/Clients/Viriato/prototypes/imobiliario/
-```
-
-O que está versionado são os **derivados servidos** (`cards/`, `caso/`,
-`identidade/`, `visita/`, `setor/hero/`) mais os `*-frame.jpg`, que chegam para
-refazer os posters sem ter os masters à mão. Um clone limpo serve a página e
-publica; só não regenera recortes a partir dos originais. Ver `.gitignore`.
+## Por preencher
+- Um resultado por caso (bloco Prova) e um testemunho de promotor.
+- Preço de entrada do Growth e prazo do Launch (FAQ — as duas perguntas foram tiradas até haver números).
+- Quem responde aos pedidos (José Viriato ou José Brandão).
