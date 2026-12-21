@@ -31,27 +31,41 @@
     const done = form.querySelector('.pform__done');
     let started = false;
 
+    const msgFor = el => {
+      if (el.validity.valueMissing || !el.value.trim()) return 'Campo obrigatório.';
+      if (el.type === 'email') return 'Indique um email válido (ex.: nome@empresa.pt).';
+      return 'Verifique este campo.';
+    };
+    const setMsg = (el, text) => {
+      const id = el.id + '-msg';
+      let m = form.querySelector('#' + CSS.escape(id));
+      if (!text) { m?.remove(); el.removeAttribute('aria-describedby'); return; }
+      if (!m) { m = document.createElement('span'); m.className = 'fld__msg'; m.id = id; el.after(m); }
+      m.textContent = text; el.setAttribute('aria-describedby', id);
+    };
     const check = () => {
       let ok = true;
       pane.querySelectorAll('[required]').forEach(el => {
         if (el.type === 'checkbox') {
-          el.closest('.chk').setAttribute('aria-invalid', String(!el.checked));
+          el.setAttribute('aria-invalid', String(!el.checked));
+          el.closest('.chk').classList.toggle('is-invalid', !el.checked);
           ok = ok && el.checked; return;
         }
         const valid = el.checkValidity() && el.value.trim() !== '';
         el.setAttribute('aria-invalid', String(!valid));
+        setMsg(el, valid ? '' : msgFor(el));
         ok = ok && valid;
       });
       err.hidden = ok;
-      err.textContent = ok ? '' : 'Falta preencher os campos assinalados.';
-      if (!ok) { const first = pane.querySelector('[aria-invalid="true"]'); (first.matches('input') ? first : first.querySelector('input'))?.focus(); }
+      err.textContent = ok ? '' : 'Corrija os campos assinalados.';
+      if (!ok) pane.querySelector('[aria-invalid="true"]')?.focus();
       return ok;
     };
 
     form.addEventListener('input', e => {
       if (!started) { started = true; track('form_start', { form: where }); }
-      if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false');
-      const grp = e.target.closest('.chk'); if (grp) grp.setAttribute('aria-invalid', 'false');
+      if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); if (e.target.type !== 'checkbox') setMsg(e.target, ''); }
+      const grp = e.target.closest('.chk'); if (grp) grp.classList.remove('is-invalid');
     });
 
     form.addEventListener('submit', async e => {
@@ -69,13 +83,16 @@
           console.info('[LP] pedido de proposta (sem ENDPOINT configurado):', data);
         }
         track('generate_lead', { form: where });
+        const card = form.closest('.formcard'); if (card) card.style.minHeight = card.offsetHeight + 'px';
         form.querySelector('.pform__title').hidden = true;
         pane.hidden = true;
         done.hidden = false;
+        done.focus();
         err.hidden = true;
       } catch (x) {
         err.hidden = false;
-        err.textContent = 'Não foi possível enviar. Tente de novo ou fale connosco pelo WhatsApp.';
+        err.textContent = 'Não foi possível enviar. Tente de novo ou ';
+        const a = document.createElement('a'); a.href = 'https://wa.me/351966226908'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'fale connosco pelo WhatsApp'; err.append(a, '.');
       } finally { btn.disabled = false; }
     });
   });
