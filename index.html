@@ -251,54 +251,19 @@
 
 <a class="mobilecta" href="#proposta">Pedir proposta<svg class="ico"><use href="#arrow"/></svg></a>
 
-<!-- Formulário de proposta em dois passos (passo 2 qualifica o lead) -->
+<!-- Formulário de proposta (um só passo) -->
 <template id="tpl-form">
   <form class="pform" novalidate>
-    <div class="pform__top">
-      <p class="pform__title">Pedir proposta para o meu empreendimento</p>
-      <p class="pform__step" aria-live="polite"><span data-step-label>Passo 1 de 2</span></p>
-      <div class="pform__bar"><span></span></div>
-    </div>
+    <p class="pform__title">Pedir proposta para o meu empreendimento</p>
 
-    <fieldset class="pform__pane" data-pane="1">
+    <fieldset class="pform__pane">
       <legend class="sr-only">Os seus contactos</legend>
       <label class="fld"><span>Nome</span><input name="nome" type="text" autocomplete="name" required></label>
       <label class="fld"><span>Empresa</span><input name="empresa" type="text" autocomplete="organization" required></label>
       <label class="fld"><span>Email profissional</span><input name="email" type="email" autocomplete="email" required></label>
       <label class="fld"><span>Telefone / WhatsApp <em>opcional</em></span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel"></label>
-      <button class="btn btn--light btn--block" type="button" data-next>Continuar<svg class="ico"><use href="#arrow"/></svg></button>
-    </fieldset>
-
-    <fieldset class="pform__pane" data-pane="2" hidden>
-      <legend class="sr-only">O seu empreendimento</legend>
-      <label class="fld"><span>Empreendimento e localização</span><input name="empreendimento" type="text" placeholder="Ex.: 12 moradias em Cascais" required></label>
-      <div class="fld"><span>Nº de frações</span>
-        <div class="opts" role="radiogroup">
-          <label><input type="radio" name="fracoes" value="1-4" required><span>1–4</span></label>
-          <label><input type="radio" name="fracoes" value="5-12"><span>5–12</span></label>
-          <label><input type="radio" name="fracoes" value="13-40"><span>13–40</span></label>
-          <label><input type="radio" name="fracoes" value="40+"><span>40+</span></label>
-        </div>
-      </div>
-      <label class="fld"><span>Fase atual</span>
-        <select name="fase" required>
-          <option value="" disabled selected>Escolher</option>
-          <option>À espera de licença</option><option>Licenciado</option><option>Em obra</option><option>Em comercialização</option>
-        </select>
-      </label>
-      <div class="fld"><span>Data prevista de lançamento comercial</span>
-        <div class="opts" role="radiogroup">
-          <label><input type="radio" name="lancamento" value="<3m" required><span>&lt; 3 meses</span></label>
-          <label><input type="radio" name="lancamento" value="3-6m"><span>3–6 meses</span></label>
-          <label><input type="radio" name="lancamento" value="6-12m"><span>6–12 meses</span></label>
-          <label><input type="radio" name="lancamento" value="sem-data"><span>Sem data</span></label>
-        </div>
-      </div>
       <label class="chk"><input type="checkbox" name="rgpd" required><span>Aceito que a Viriato use estes dados para responder ao meu pedido.</span></label>
-      <div class="pform__row">
-        <button class="btn btn--ghost" type="button" data-back>Voltar</button>
-        <button class="btn btn--light btn--grow" type="submit">Pedir proposta<svg class="ico"><use href="#arrow"/></svg></button>
-      </div>
+      <button class="btn btn--light btn--block" type="submit">Pedir proposta<svg class="ico"><use href="#arrow"/></svg></button>
     </fieldset>
 
     <div class="pform__done" hidden>
