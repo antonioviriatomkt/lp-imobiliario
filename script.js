@@ -114,13 +114,6 @@
   // ---------- WhatsApp ----------
   document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track('whatsapp_click', { where: a.dataset.track })));
 
-  // ---------- linha do papel às chaves: desenha-se uma vez, quando entra no ecrã ----------
-  const rail = document.querySelector('[data-rail]');
-  if (rail) {
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { rail.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .35 });
-    io.observe(rail);
-  }
-
   // ---------- CTA fixo no telemóvel: aparece quando nenhum formulário está à vista ----------
   const cta = document.querySelector('.mobilecta');
   const forms = [...document.querySelectorAll('.formcard')];
