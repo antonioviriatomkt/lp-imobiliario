@@ -42,14 +42,14 @@
   <!-- 1–4 · Headline, sub-headline, VSL e formulário -->
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero__panel">
-      <div class="hero__head reveal">
+      <div class="hero__head">
         <p class="eyebrow">Iconic. And sold.</p>
         <h1 id="h-hero">Marketing para lançamentos imobiliários</h1>
         <p class="lead">Nos últimos 27 anos, a Viriato ajudou promotores imobiliários a lançar e vender empreendimentos de norte a sul do país.</p>
       </div>
 
       <div class="hero__grid">
-        <figure class="vsl reveal">
+        <figure class="vsl">
           <div class="vsl__frame">
             <!-- VSL: quando o corte de 2–3 min estiver pronto, trocar o src abaixo (e o poster). Até lá, passa o reel de obra. -->
             <video id="vsl" playsinline muted loop autoplay preload="metadata" poster="/assets/img/reel-poster.webp">
@@ -62,7 +62,7 @@
           </div>
         </figure>
 
-        <div class="formcard reveal" id="proposta">
+        <div class="formcard" id="proposta">
           <!-- O formulário é montado a partir do <template id="tpl-form"> -->
           <div data-form-slot></div>
         </div>
@@ -75,15 +75,15 @@
     <div class="wrap">
       <h2 id="h-obj" class="sr-only">Dúvidas frequentes antes de começar</h2>
       <div class="obj">
-        <article class="card reveal">
+        <article class="card">
           <p class="card__q">«Já temos agência ou mediadora.»</p>
           <p>O problema raramente é falta de fornecedores, é falta de integração. Alinhamos marca, captação e pós-venda e equipamos a sua equipa ou mediadora para fechar mais depressa.</p>
         </article>
-        <article class="card reveal">
+        <article class="card">
           <p class="card__q">«Ainda não temos licença.»</p>
           <p>É a melhor altura para começar. Preparamos o pré-lançamento dentro do enquadramento legal de cada fase, para que haja procura qualificada no dia em que abre a comercialização.</p>
         </article>
-        <article class="card reveal">
+        <article class="card">
           <p class="card__q">«O projeto é pequeno demais.»</p>
           <p>Não vendemos pacotes rígidos. Launch, Growth e Experience são calibrados à escala e à margem de cada projeto, de um conjunto de 4 moradias a um edifício residencial de maior dimensão.</p>
         </article>
@@ -95,22 +95,22 @@
   <section class="sec sec--band" aria-labelledby="h-dor">
     <div class="band">
       <div class="wrap">
-        <header class="sec__head reveal">
+        <header class="sec__head">
           <h2 id="h-dor">Onde os lançamentos perdem ritmo</h2>
         </header>
       </div>
       <div class="wrap split">
-        <div class="split__media reveal">
+        <div class="split__media">
           <picture><img src="/assets/img/comporta-wide.webp" alt="Render de um empreendimento na Comporta" loading="lazy" width="1800" height="1029"></picture>
         </div>
         <div class="split__body">
           <ol class="pain">
-            <li class="reveal"><span>01</span>Uma agência faz renders bonitos sem pensar na venda.</li>
-            <li class="reveal"><span>02</span>Outra equipa gera leads que o comercial diz que não prestam.</li>
-            <li class="reveal"><span>03</span>Depois do CPCV, silêncio durante 18 meses até à escritura.</li>
+            <li><span>01</span>Uma agência faz renders bonitos sem pensar na venda.</li>
+            <li><span>02</span>Outra equipa gera leads que o comercial diz que não prestam.</li>
+            <li><span>03</span>Depois do CPCV, silêncio durante 18 meses até à escritura.</li>
           </ol>
-          <p class="muted reveal">Quando marketing, vendas e pós-venda não falam entre si, as vendas abrandam, as margens apertam e o promotor passa o tempo a gerir fornecedores em vez da obra.</p>
-          <a class="btn btn--primary reveal" href="#proposta">Pedir proposta para o meu empreendimento<svg class="ico"><use href="#arrow"/></svg></a>
+          <p class="muted">Quando marketing, vendas e pós-venda não falam entre si, as vendas abrandam, as margens apertam e o promotor passa o tempo a gerir fornecedores em vez da obra.</p>
+          <a class="btn btn--primary" href="#proposta">Pedir proposta<span class="hide-sm"> para o meu empreendimento</span><svg class="ico"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -119,38 +119,44 @@
   <!-- 7 · Plano -->
   <section class="sec" aria-labelledby="h-plano">
     <div class="wrap">
-      <header class="sec__head reveal">
+      <header class="sec__head">
         <h2 id="h-plano">Um só sistema, em três fases</h2>
       </header>
-      <div class="phases">
-        <article class="phase reveal">
+      <div class="phases" data-rail>
+        <article class="phase">
+          <p class="phase__n"><span class="phase__name">Launch</span><span class="phase__when">Antes da licença</span></p>
+          <div class="phase__card">
           <div class="phase__img"><img src="/assets/img/fase-launch.webp" alt="Identidade de marca do Natura Village" loading="lazy" width="1200" height="675"></div>
           <div class="phase__body">
-            <p class="phase__n">01 · Launch</p>
             <h3>Em planta não se compram metros quadrados. Compra-se convicção.</h3>
             <ul class="tags"><li>Posicionamento e naming</li><li>Identidade</li><li>Renders CGI</li><li>Filme promocional</li><li>Brochura</li><li>Mapa de acabamentos</li><li>Dossier comercial</li><li>Landing page</li></ul>
           </div>
+          </div>
         </article>
-        <article class="phase reveal">
+        <article class="phase">
+          <p class="phase__n"><span class="phase__name">Growth</span><span class="phase__when">Durante a obra</span></p>
+          <div class="phase__card">
           <div class="phase__img"><img src="/assets/img/fase-growth.webp" alt="Site de vendas do Villa Heaven" loading="lazy" width="1200" height="675"></div>
           <div class="phase__body">
-            <p class="phase__n">02 · Growth</p>
             <h3>O estúdio de conteúdos do seu projeto, até à venda da última fração.</h3>
             <ul class="tags"><li>Campanhas Meta e Google</li><li>Integração no CRM</li><li>Imprensa</li><li>Newsletters</li><li>Redes sociais</li><li>Atualizações de obra</li></ul>
           </div>
+          </div>
         </article>
-        <article class="phase reveal">
+        <article class="phase">
+          <p class="phase__n"><span class="phase__name">Experience</span><span class="phase__when">Até à escritura</span></p>
+          <div class="phase__card">
           <div class="phase__img"><img src="/assets/img/fase-experience.webp" alt="Visita virtual V-SHOW do Villa Heaven" loading="lazy" width="1200" height="900"></div>
           <div class="phase__body">
-            <p class="phase__n">03 · Experience</p>
             <h3>O comprador não imagina o projeto, experiencia-o.</h3>
             <ul class="tags"><li>V-SHOW®</li><li>App de vendas interativa</li><li>Marketing Suite</li><li>Eventos de lançamento</li></ul>
           </div>
+          </div>
         </article>
       </div>
-      <div class="sec__foot reveal">
+      <div class="sec__foot">
         <p class="muted">Pode contratar uma fase ou as três. A combinação é calibrada a cada empreendimento.</p>
-        <a class="btn btn--primary" href="#proposta">Pedir proposta para o meu empreendimento<svg class="ico"><use href="#arrow"/></svg></a>
+        <a class="btn btn--primary" href="#proposta">Pedir proposta<span class="hide-sm"> para o meu empreendimento</span><svg class="ico"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -159,33 +165,33 @@
   <section class="sec sec--band" aria-labelledby="h-prova">
     <div class="band">
       <div class="wrap">
-        <header class="sec__head reveal">
+        <header class="sec__head">
           <h2 id="h-prova">Empreendimentos que lançámos</h2>
         </header>
         <!-- Cada caso deve ganhar um número (frações vendidas em planta, semanas até à 1.ª reserva…). Pôr em <p class="case__res">. -->
         <div class="cases">
-          <a class="case reveal" href="https://villaheaven.vshow.pt/index.htm" target="_blank" rel="noopener">
+          <a class="case" href="https://villaheaven.vshow.pt/index.htm" target="_blank" rel="noopener">
             <img src="/assets/img/villa-heaven-3x4.webp" alt="Villa Heaven, Vale do Lobo" loading="lazy" width="900" height="1200">
             <div class="case__cap"><h3>Villa Heaven</h3><p>Vale do Lobo · VA Properties</p></div>
           </a>
-          <div class="case reveal">
+          <div class="case">
             <img src="/assets/img/clux-comporta.webp" alt="Clux, Comporta" loading="lazy" width="900" height="1200">
             <div class="case__cap"><h3>Clux</h3><p>Comporta · Vanguard Properties</p></div>
           </div>
-          <div class="case reveal">
+          <div class="case">
             <img src="/assets/img/evergreen-village.webp" alt="Evergreen Village, Fermentelos" loading="lazy" width="900" height="1200">
             <div class="case__cap"><h3>Evergreen Village</h3><p>Fermentelos · UP Investments</p></div>
           </div>
-          <div class="case reveal">
+          <div class="case">
             <img src="/assets/img/natura-village.webp" alt="Natura Village, Cristelo" loading="lazy" width="900" height="1200">
             <div class="case__cap"><h3>Natura Village</h3><p>Cristelo · Farimóvel</p></div>
           </div>
         </div>
-        <ul class="logos reveal" aria-label="Promotores com quem trabalhamos">
+        <ul class="logos" aria-label="Promotores com quem trabalhamos">
           <li>VA Properties</li><li>Vanguard Properties</li><li>UP Investments</li><li>Farimóvel</li>
         </ul>
-        <div class="sec__foot reveal">
-          <a class="btn btn--primary" href="#proposta">Pedir proposta para o meu empreendimento<svg class="ico"><use href="#arrow"/></svg></a>
+        <div class="sec__foot">
+          <a class="btn btn--primary" href="#proposta">Pedir proposta<span class="hide-sm"> para o meu empreendimento</span><svg class="ico"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -194,18 +200,18 @@
   <!-- 9 · Porquê a Viriato -->
   <section class="sec" aria-labelledby="h-porque">
     <div class="wrap why">
-      <header class="sec__head reveal">
+      <header class="sec__head">
         <h2 id="h-porque">Porquê a Viriato</h2>
       </header>
       <ol class="usps">
-        <li class="reveal"><span class="usps__n">1</span><div><h3>Um só parceiro.</h3><p>Uma equipa, do primeiro render à entrega das chaves.</p></div></li>
-        <li class="reveal"><span class="usps__n">2</span><div><h3>Materiais feitos para vender.</h3><p>Criados com a sua equipa comercial, não para ganhar prémios.</p></div></li>
-        <li class="reveal"><span class="usps__n">3</span><div><h3>Segmentação com 27 anos de terreno.</h3><p>Uma moradia em Vale do Lobo e um T2 em Fermentelos não se vendem da mesma forma.</p></div></li>
-        <li class="reveal"><span class="usps__n">4</span><div><h3>Não desaparecemos depois do CPCV.</h3><p>Acompanhamos o comprador até à escritura e transformamo-lo em recomendação.</p></div></li>
-        <li class="reveal"><span class="usps__n">5</span><div><h3>Autonomia para vender diretamente.</h3><p>Montamos a máquina para a sua equipa vender sem entregar toda a margem à mediação.</p></div></li>
+        <li><div><h3>Um só parceiro.</h3><p>Uma equipa, do primeiro render à entrega das chaves.</p></div></li>
+        <li><div><h3>Materiais feitos para vender.</h3><p>Criados com a sua equipa comercial, não para ganhar prémios.</p></div></li>
+        <li><div><h3>Segmentação com 27 anos de terreno.</h3><p>Uma moradia em Vale do Lobo e um T2 em Fermentelos não se vendem da mesma forma.</p></div></li>
+        <li><div><h3>Não desaparecemos depois do CPCV.</h3><p>Acompanhamos o comprador até à escritura e transformamo-lo em recomendação.</p></div></li>
+        <li><div><h3>Autonomia para vender diretamente.</h3><p>Montamos a máquina para a sua equipa vender sem entregar toda a margem à mediação.</p></div></li>
       </ol>
-      <div class="sec__foot reveal">
-        <a class="btn btn--primary" href="#proposta">Pedir proposta para o meu empreendimento<svg class="ico"><use href="#arrow"/></svg></a>
+      <div class="sec__foot">
+        <a class="btn btn--primary" href="#proposta">Pedir proposta<span class="hide-sm"> para o meu empreendimento</span><svg class="ico"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -213,15 +219,15 @@
   <!-- 10 · FAQ -->
   <section class="sec" aria-labelledby="h-faq">
     <div class="wrap faqwrap">
-      <header class="sec__head reveal">
+      <header class="sec__head">
         <h2 id="h-faq">Perguntas frequentes</h2>
       </header>
       <div class="faq">
-        <details class="reveal"><summary>Quanto custa?</summary><p>Depende do âmbito e da dimensão do projeto. Como referência, uma landing page de empreendimento começa nos 3 300 €. Depois do formulário, recebe uma proposta detalhada.</p></details>
-        <details class="reveal"><summary>Em que fase devemos começar?</summary><p>Quanto mais cedo, melhor. Podemos começar antes da licença, em pré-lançamento.</p></details>
-        <details class="reveal"><summary>Trabalham com a nossa mediadora?</summary><p>Sim. Equipamos a sua equipa ou mediadora com os materiais e as ferramentas de venda.</p></details>
-        <details class="reveal"><summary>Quantas revisões estão incluídas?</summary><p>Duas rondas de revisão por peça.</p></details>
-        <details class="reveal"><summary>Trabalham fora de Portugal?</summary><p>Sim, remotamente. Quando é preciso estar no local, avaliamos em conjunto.</p></details>
+        <details><summary>Quanto custa?</summary><p>Depende do âmbito e da dimensão do projeto. Como referência, uma landing page de empreendimento começa nos 3 300 €. Depois do formulário, recebe uma proposta detalhada.</p></details>
+        <details><summary>Em que fase devemos começar?</summary><p>Quanto mais cedo, melhor. Podemos começar antes da licença, em pré-lançamento.</p></details>
+        <details><summary>Trabalham com a nossa mediadora?</summary><p>Sim. Equipamos a sua equipa ou mediadora com os materiais e as ferramentas de venda.</p></details>
+        <details><summary>Quantas revisões estão incluídas?</summary><p>Duas rondas de revisão por peça.</p></details>
+        <details><summary>Trabalham fora de Portugal?</summary><p>Sim, remotamente. Quando é preciso estar no local, avaliamos em conjunto.</p></details>
       </div>
     </div>
   </section>
@@ -230,12 +236,12 @@
   <section class="sec sec--last" aria-labelledby="h-final">
     <div class="final">
      <div class="final__in">
-      <div class="final__copy reveal">
+      <div class="final__copy">
         <h2 id="h-final">Tem um empreendimento para lançar?</h2>
         <p class="lead">Deixe-nos os seus contactos. Respondemos em 24 horas com os próximos passos para o seu empreendimento.</p>
         <a class="btn btn--ghost" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20tenho%20um%20empreendimento%20para%20lan%C3%A7ar." target="_blank" rel="noopener" data-track="whatsapp_final"><svg class="ico"><use href="#wa"/></svg>Prefere falar já? WhatsApp</a>
       </div>
-      <div class="formcard reveal" id="proposta-final">
+      <div class="formcard" id="proposta-final">
         <div data-form-slot></div>
       </div>
      </div>
