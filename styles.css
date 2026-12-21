@@ -207,30 +207,9 @@ h3 { font-size: 20px; line-height: 1.3; }
 .mobilecta { display: none; }
 
 /* ---------- movimento ---------- */
-/* Fundo azul-noite vivo: a "respiração" do gradiente do site viriato.com.pt,
-   em versão mais fluida. Três propriedades (translate, rotate, scale) com durações
-   diferentes, por isso o desenho nunca se repete; só transform, barato para a GPU. */
-body::before {
-  content: ""; position: fixed; inset: -30%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(26% 22% at 28% 34%, rgba(77, 51, 104, .9), transparent 70%),
-    radial-gradient(22% 28% at 72% 28%, rgba(51, 73, 93, .85), transparent 72%),
-    radial-gradient(18% 16% at 64% 70%, rgba(162, 229, 235, .14), transparent 70%),
-    radial-gradient(24% 20% at 36% 72%, rgba(20, 42, 68, .95), transparent 70%);
-  filter: blur(60px);
-  animation: flow-move 14s cubic-bezier(.45, 0, .55, 1) infinite alternate,
-             flow-turn 21s cubic-bezier(.45, 0, .55, 1) infinite alternate,
-             flow-size 11s cubic-bezier(.45, 0, .55, 1) infinite alternate;
-  will-change: transform;
-}
-@keyframes flow-move { 0% { translate: -12% -8%; } 33% { translate: 10% -12%; } 66% { translate: -8% 12%; } 100% { translate: 12% 6%; } }
-@keyframes flow-turn { 0% { rotate: -25deg; } 100% { rotate: 30deg; } }
-@keyframes flow-size { 0% { scale: .9; } 50% { scale: 1.35; } 100% { scale: 1; } }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .case img { transition: none; }
-  body::before { animation: none; }
+    .case img { transition: none; }
 }
 
 /* ---------- responsivo ---------- */
