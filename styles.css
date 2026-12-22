@@ -43,6 +43,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+/* com o Lenis ativo, o scroll suave nativo tem de estar desligado */
+html.lenis { height: auto; scroll-behavior: auto; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: "DM Sans", system-ui, sans-serif; font-optical-sizing: auto; font-weight: 400;

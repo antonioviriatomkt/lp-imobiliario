@@ -130,6 +130,11 @@
     step();
   }
 
+  // ---------- Scroll suave (Lenis), ligeiro: lerp mais alto = menos inércia. No toque fica o scroll nativo ----------
+  if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new Lenis({ lerp: 0.14, autoRaf: true, anchors: true });
+  }
+
   // ---------- WhatsApp ----------
   document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track('whatsapp_click', { where: a.dataset.track })));
 
