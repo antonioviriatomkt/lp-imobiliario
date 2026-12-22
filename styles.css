@@ -236,7 +236,8 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
   .split__media { aspect-ratio: 16 / 11; }
         .vsl__frame { aspect-ratio: 16 / 10; }
   .sec__foot .btn, .split__body .btn { width: 100%; }
-  .proof__track { --kend: .78; }
+  .proof__track { --kend: .52; }
+  .proof__text h2 { font-size: var(--fs-l); }
   .mobilecta {
     display: flex; align-items: center; justify-content: center; gap: 10px; position: fixed; left: var(--s-sm); right: var(--s-sm); bottom: var(--s-sm); z-index: 60;
     height: 54px; border-radius: var(--r-pill); background: #fff; color: rgb(var(--c1)); text-decoration: none; font-weight: 500;
