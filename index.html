@@ -27,9 +27,9 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="topbar" id="topo">
+<header class="topbar">
   <div class="topbar__in">
-    <a class="logo" href="#topo" aria-label="Viriato"><svg><use href="#logo"/></svg></a>
+    <a class="logo" href="#top" aria-label="Viriato"><svg><use href="#logo"/></svg></a>
     <div class="topbar__ctas">
       <a class="btn btn--ghost btn--caps btn--wa" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20tenho%20um%20empreendimento%20para%20lan%C3%A7ar." target="_blank" rel="noopener" data-track="whatsapp_topbar" aria-label="Falar por WhatsApp"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg><span class="hide-sm">WhatsApp</span></a>
       <a class="btn btn--light btn--caps" href="#proposta">Pedir proposta</a>
@@ -148,39 +148,32 @@
     </div>
   </section>
 
-  <!-- 8 · Prova -->
-  <section class="sec sec--band" aria-labelledby="h-prova">
-    <div class="band">
-      <div class="wrap">
-        <header class="sec__head">
-          <h2 id="h-prova">Empreendimentos que lançámos</h2>
-        </header>
-        <!-- Cada caso deve ganhar um número (frações vendidas em planta, semanas até à 1.ª reserva…). Pôr em <p class="case__res">. -->
-        <div class="cases">
-          <a class="case" href="https://villaheaven.vshow.pt/index.htm" target="_blank" rel="noopener">
-            <img src="/assets/img/villa-heaven-3x4.webp" alt="Villa Heaven, Vale do Lobo" loading="lazy" width="900" height="1200">
-            <div class="case__cap"><h3>Villa Heaven</h3><p>Vale do Lobo · VA Properties</p></div>
-          </a>
-          <div class="case">
-            <img src="/assets/img/clux-comporta.webp" alt="Clux, Comporta" loading="lazy" width="900" height="1200">
-            <div class="case__cap"><h3>Clux</h3><p>Comporta · Vanguard Properties</p></div>
+  <!-- 8 · Prova: mosaico que se afasta com o scroll (ref. criticalflytech.com) -->
+  <section class="sec proof" aria-labelledby="h-prova">
+    <div class="proof__track">
+      <div class="proof__stick">
+        <div class="proof__grid" aria-hidden="true">
+          <div class="proof__row">
+            <div class="proof__tile"><img src="/assets/img/evergreen-village.webp" alt="" loading="lazy"></div>
+            <div class="proof__tile"><img src="/assets/img/villa-heaven.webp" alt="" loading="lazy"></div>
           </div>
-          <div class="case">
-            <img src="/assets/img/evergreen-village.webp" alt="Evergreen Village, Fermentelos" loading="lazy" width="900" height="1200">
-            <div class="case__cap"><h3>Evergreen Village</h3><p>Fermentelos · UP Investments</p></div>
+          <div class="proof__row">
+            <div class="proof__tile proof__tile--half"><img src="/assets/img/natura-village.webp" alt="" loading="lazy"></div>
+            <div class="proof__tile proof__tile--main"><img src="/assets/img/mosaico-moradia.webp" alt="" loading="lazy"></div>
+            <div class="proof__tile proof__tile--half"><img src="/assets/img/comporta-wide.webp" alt="" loading="lazy"></div>
           </div>
-          <div class="case">
-            <img src="/assets/img/natura-village.webp" alt="Natura Village, Cristelo" loading="lazy" width="900" height="1200">
-            <div class="case__cap"><h3>Natura Village</h3><p>Cristelo · Farimóvel</p></div>
+          <div class="proof__row">
+            <div class="proof__tile"><img src="/assets/img/villa-heaven-3x4.webp" alt="" loading="lazy"></div>
+            <div class="proof__tile"><img src="/assets/img/clux-comporta.webp" alt="" loading="lazy"></div>
           </div>
         </div>
-        <ul class="logos" aria-label="Promotores com quem trabalhamos">
-          <li>VA Properties</li><li>Vanguard Properties</li><li>UP Investments</li><li>Farimóvel</li>
-        </ul>
-        <div class="sec__foot">
-          <a class="btn btn--primary" href="#proposta"><span>Pedir proposta<span class="hide-sm"> para o meu empreendimento</span></span><svg class="ico"><use href="#arrow"/></svg></a>
+        <div class="proof__text">
+          <h2 id="h-prova">Cada lançamento feito à medida<span class="hide-sm"> do comprador final.</span></h2>
         </div>
       </div>
+    </div>
+    <div class="wrap sec__foot">
+      <a class="btn btn--primary" href="#proposta"><span>Pedir proposta<span class="hide-sm"> para o meu empreendimento</span></span><svg class="ico"><use href="#arrow"/></svg></a>
     </div>
   </section>
 
@@ -191,7 +184,6 @@
         <h2 id="h-porque">Porquê a Viriato</h2>
       </header>
       <ol class="usps">
-        <li><div><h3>Um só parceiro.</h3><p>Uma equipa, do primeiro render à entrega das chaves.</p></div></li>
         <li><div><h3>Materiais feitos para vender.</h3><p>Criados com a sua equipa comercial, não para ganhar prémios.</p></div></li>
         <li><div><h3>Segmentação com 27 anos de terreno.</h3><p>Uma moradia em Vale do Lobo e um T2 em Fermentelos não se vendem da mesma forma.</p></div></li>
         <li><div><h3>Não desaparecemos depois do CPCV.</h3><p>Acompanhamos o comprador até à escritura e transformamo-lo em recomendação.</p></div></li>
@@ -271,6 +263,7 @@
   </form>
 </template>
 
+<script src="/assets/vendor/lenis-1.3.32.min.js" defer></script>
 <script src="/script.js" defer></script>
 </body>
 </html>

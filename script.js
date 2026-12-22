@@ -111,6 +111,30 @@
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && video) { video.removeAttribute('autoplay'); video.pause(); }
 
+  // ---------- Prova: o mosaico afasta-se (escala 1 → --kend) enquanto a secção passa ----------
+  const proofTrack = document.querySelector('.proof__track');
+  const grid = document.querySelector('.proof__grid');
+  if (proofTrack && grid && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const step = () => {
+      ticking = false;
+      const r = proofTrack.getBoundingClientRect();
+      const run = r.height - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / run));
+      const e = 1 - Math.pow(1 - p, 2); // ease-out
+      const kEnd = parseFloat(getComputedStyle(proofTrack).getPropertyValue('--kend')) || .5;
+      grid.style.setProperty('--k', (1 - e * (1 - kEnd)).toFixed(4));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(step); } }, { passive: true });
+    addEventListener('resize', step);
+    step();
+  }
+
+  // ---------- Scroll suave (Lenis), ligeiro: lerp mais alto = menos inércia. No toque fica o scroll nativo ----------
+  if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new Lenis({ lerp: 0.14, autoRaf: true, anchors: true });
+  }
+
   // ---------- WhatsApp ----------
   document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track('whatsapp_click', { where: a.dataset.track })));
 
