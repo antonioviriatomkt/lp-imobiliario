@@ -228,6 +228,7 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
   .final__in { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
+  :root { --fs-xl: clamp(24px, 7.2vw, 34px); }
   :root { --s-md: 16px; --s-lg: 24px; --s-xl: 32px; --s-panel: 40px; --s-section: 80px; --pad: 16px; }
   .wrap { padding-inline: calc(var(--gut) + var(--pad)); }
   .band .wrap { padding-inline: var(--pad); } /* mesma coluna que o conteúdo dos painéis */
