@@ -151,7 +151,7 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
 .card p { color: var(--ink-2); font-size: var(--fs-m); }
 .card .card__q { color: #fff; font-size: var(--fs-l); font-weight: 300; line-height: 1.25; margin-bottom: var(--s-sm); }
 
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-xl); align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gut); align-items: start; }
 .split__media { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; }
 .split__media img { width: 100%; height: 100%; object-fit: cover; }
 .pain { list-style: none; padding: 0; margin: 0 0 var(--s-lg); display: grid; gap: var(--s-sm); }
