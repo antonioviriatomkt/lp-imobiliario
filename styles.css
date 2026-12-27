@@ -170,13 +170,11 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
 .phases__dots { display: none; }
 
 
-/* 5 cartões: dois em cima, três em baixo; os títulos alinham dentro de cada linha */
-.usps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gut); }
-.usps li { grid-column: span 2; border-radius: var(--r-lg); background: var(--card-2); border: 1px solid var(--line); padding: var(--s-lg); }
-.usps li:nth-child(-n+2) { grid-column: span 3; }
-.usps li, .usps li > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--s-sm); }
-.usps h3 { font-size: var(--fs-l); }
-.usps p { color: var(--ink-2); font-size: var(--fs-m); }
+/* logótipos dos clientes, a branco; --w dá a cada um a mesma mancha visual; a última linha fica centrada */
+.sec__head .lead { margin-top: var(--s-md); }
+.logos { --n: 4; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-xl) var(--gut); }
+.logos li { flex: 0 0 calc((100% - (var(--n) - 1) * var(--gut)) / var(--n) - .01px); display: grid; place-items: center; min-height: 64px; }
+.logos img { width: var(--w); max-width: 100%; height: auto; filter: brightness(0) invert(1); }
 
 .faqwrap .faq { max-width: 860px; margin-inline: auto; }
 .faq { display: grid; gap: var(--s-sm); }
@@ -250,11 +248,11 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
   .final__in { grid-template-columns: 1fr; }
 }
 @media (max-width: 1000px) {
-  .usps { grid-template-columns: 1fr; }
-  .usps li:nth-child(n) { grid-column: auto; }
+  .logos { --n: 2; }
   .foot__col, .foot__brand { padding-inline: var(--s-md); }
 }
 @media (max-width: 760px) {
+  .logos img { width: calc(var(--w) * .8); }
   :root { --fs-xl: clamp(24px, 6.9vw, 34px); --s-md: 16px; --s-lg: 24px; --s-xl: 32px; --s-panel: 40px; --s-section: 80px; --pad: 16px; }
   .wrap { padding-inline: calc(var(--gut) + var(--pad)); }
   .band .wrap { padding-inline: var(--pad); } /* mesma coluna que o conteúdo dos painéis */
