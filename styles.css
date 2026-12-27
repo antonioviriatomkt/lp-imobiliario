@@ -158,12 +158,12 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
 .pain li { padding: var(--s-md); border-radius: var(--r); background: var(--card-2); border: 1px solid var(--line); font-size: var(--fs-m); }
 .split__body .muted { margin-bottom: var(--s-lg); font-size: var(--fs-m); }
 
-/* fases: cartão simples, sem caixa (imagem, nome, frase, entregáveis em texto corrido) */
+/* fases: cartão simples, sem caixa (desenho, nome, frase, entregáveis em texto corrido) */
 .claim { max-width: 26ch; margin-inline: auto; text-align: center; text-wrap: balance; font-size: var(--fs-xl); line-height: 1.2; letter-spacing: var(--track); }
 .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-xl) var(--gut); }
 .phase { display: flex; flex-direction: column; }
-.phase__img { aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; margin-bottom: var(--s-md); }
-.phase__img img { width: 100%; height: 100%; object-fit: cover; }
+.phase__img { margin-bottom: var(--s-lg); }
+.phase__img img { width: 90%; height: auto; } /* desenhos SVG sem caixa, alinhados com o texto */
 .phase__name { font-size: var(--fs-l); margin-bottom: var(--s-xs); }
 .phase__lead { font-size: var(--fs-m); line-height: 1.45; color: #fff; margin-bottom: var(--s-sm); max-width: 34ch; }
 .phase__desc { font-size: var(--fs-s); line-height: 1.6; color: var(--ink-2); }
@@ -236,6 +236,7 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
   .hero__grid { grid-template-columns: 1fr; max-width: 760px; }
   .vsl__frame { flex: none; aspect-ratio: 16 / 10; }
   .phases { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
+  .phase__img img { width: 100%; }
   .final__in { grid-template-columns: 1fr; }
 }
 @media (max-width: 1000px) {
