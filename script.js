@@ -126,6 +126,50 @@
     addEventListener('resize', mark);
   }
 
+  // ---------- Parede de palavras: a palavra apontada mostra um projeto por cima (só computador com rato) ----------
+  const words = document.querySelector('.words');
+  const mouse = matchMedia('(min-width: 1081px) and (hover: hover) and (pointer: fine)');
+  if (words) {
+    const list = words.querySelector('.words__list');
+    const pic = words.querySelector('.words__pic');
+    const items = [...list.children];
+    const imgs = new Map();
+    // as imagens só são pedidas em computador e quando a secção se aproxima
+    const load = () => {
+      if (imgs.size || !mouse.matches) return;
+      items.forEach(li => {
+        const img = new Image(840, 560);
+        img.alt = ''; img.src = `/assets/img/palavras/${li.dataset.img}.webp`;
+        pic.append(img); imgs.set(li, img);
+      });
+    };
+    new IntersectionObserver((en, io) => { if (en.some(e => e.isIntersecting) && mouse.matches) { load(); io.disconnect(); } }, { rootMargin: '800px' }).observe(words);
+
+    let off;
+    const show = li => {
+      clearTimeout(off);
+      load();
+      const box = words.getBoundingClientRect(), col = list.getBoundingClientRect(), r = li.getBoundingClientRect();
+      // origem do crescimento: à esquerda na margem esquerda, à direita na margem direita
+      const free = col.width - r.width;
+      li.style.setProperty('--o', (free > 0 ? Math.min(1, Math.max(0, (r.left - col.left) / free)) * 100 : 50) + '%');
+      const w = pic.offsetWidth, h = pic.offsetHeight, gap = 14;
+      const x = Math.min(col.right - w, Math.max(col.left, r.left + r.width / 2 - w / 2)); // sempre dentro da coluna
+      const topbar = document.querySelector('.topbar')?.offsetHeight || 0;
+      const above = r.top - h - gap;
+      const y = above >= topbar + 8 ? above : r.bottom + gap; // sem espaço por cima, abre por baixo
+      pic.style.transform = `translate(${Math.round(x - box.left)}px, ${Math.round(y - box.top)}px)`;
+      items.forEach(i => i.classList.toggle('is-on', i === li));
+      imgs.forEach((img, i) => img.classList.toggle('is-on', i === li));
+      words.classList.add('is-on');
+    };
+    const hide = () => { clearTimeout(off); off = setTimeout(() => words.classList.remove('is-on'), 90); }; // folga para passar entre palavras sem piscar
+    items.forEach(li => {
+      li.addEventListener('pointerenter', () => { if (mouse.matches) show(li); });
+      li.addEventListener('pointerleave', hide);
+    });
+  }
+
   // ---------- Prova: o mosaico afasta-se (escala 1 → --kend) enquanto a secção passa ----------
   const proofTrack = document.querySelector('.proof__track');
   const grid = document.querySelector('.proof__grid');
