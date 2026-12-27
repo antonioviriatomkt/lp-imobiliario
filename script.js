@@ -111,6 +111,21 @@
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && video) { video.removeAttribute('autoplay'); video.pause(); }
 
+  // ---------- Sistema: pontos que indicam (e escolhem) o cartão, quando os cartões passam de lado ----------
+  const phases = document.querySelector('.phases');
+  const dots = [...document.querySelectorAll('.phases__dots button')];
+  if (phases && dots.length) {
+    const max = () => phases.scrollWidth - phases.clientWidth;
+    const mark = () => {
+      const now = max() > 0 ? Math.round(phases.scrollLeft / max() * (dots.length - 1)) : 0;
+      dots.forEach((d, i) => i === now ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    };
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    dots.forEach((d, i) => d.addEventListener('click', () => phases.scrollTo({ left: max() * i / (dots.length - 1), behavior })));
+    phases.addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+  }
+
   // ---------- Prova: o mosaico afasta-se (escala 1 → --kend) enquanto a secção passa ----------
   const proofTrack = document.querySelector('.proof__track');
   const grid = document.querySelector('.proof__grid');
