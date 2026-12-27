@@ -159,6 +159,7 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
 .split__body .muted { margin-bottom: var(--s-lg); font-size: var(--fs-m); }
 
 /* fases: cartão simples, sem caixa (imagem, nome, frase, entregáveis em texto corrido) */
+.claim { max-width: 26ch; margin-inline: auto; text-align: center; text-wrap: balance; font-size: var(--fs-xl); line-height: 1.2; letter-spacing: var(--track); }
 .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-xl) var(--gut); }
 .phase { display: flex; flex-direction: column; }
 .phase__img { aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; margin-bottom: var(--s-md); }
@@ -251,6 +252,7 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
   .foot__info a { display: inline-block; padding-block: 4px; }
   .hide-sm { display: none; }
   .obj { grid-template-columns: 1fr; }
+  .claim { font-size: var(--fs-l); }
   .split { grid-template-columns: 1fr; }
   .split__media { aspect-ratio: 16 / 11; }
         .vsl__frame { aspect-ratio: 16 / 10; }
