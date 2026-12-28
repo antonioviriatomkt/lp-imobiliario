@@ -178,3 +178,6 @@
 
 /* duas objeções em vez de três */
 @media (min-width: 761px) { .obj--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* vídeo da Sales App na mesma janela */
+.janela__video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; object-fit: cover; }

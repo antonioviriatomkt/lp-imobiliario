@@ -30,6 +30,12 @@
   const seen = new IntersectionObserver(all => all.forEach(e => e.target.classList.toggle('is-on', e.isIntersecting)), { threshold: .4 });
   document.querySelectorAll('.janela__pagina, .janela__suite').forEach(p => seen.observe(p));
 
+  // ---------- vídeo na janela: só carrega e corre enquanto está à vista ----------
+  if (!calm) {
+    const film = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .4 });
+    document.querySelectorAll('.janela__video').forEach(v => { v.muted = true; film.observe(v); });
+  }
+
   // ---------- brochuras: um separador por empreendimento; o painel toma a cor da marca ----------
   document.querySelectorAll('.marcas').forEach(box => {
     const tabs = [...box.querySelectorAll('[role="tab"]')];
