@@ -57,7 +57,7 @@
       ends();
     };
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => { pick(i); track('brochura_ver', { projeto: t.textContent }); });
+      t.addEventListener('click', () => { pick(i); track(box.dataset.evento || 'brochura_ver', { projeto: t.textContent }); });
       t.addEventListener('keydown', e => {
         const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
         if (to === undefined) return;

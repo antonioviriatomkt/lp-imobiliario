@@ -1,6 +1,13 @@
 /* Viriato · páginas por público (imagem, venda, inicio, arquitetura).
    Usa os tokens de styles.css; aqui só está o que é novo. */
 
+/* ---------- botões: a forma de viriato.com.pt (cantos de 15px, 54px de altura) ---------- */
+:root { --r-pill: var(--r); }
+.btn, .btn--primary { min-height: 54px; padding-inline: 25px; }
+.topbar .btn { min-height: 46px; padding-inline: 20px; }
+.vsl__disc { border-radius: var(--r); }
+@media (max-width: 760px) { .topbar .btn--wa { padding-inline: 0; } }
+
 /* ---------- abertura: um render em ecrã inteiro, com o título no céu ---------- */
 .pg-imagem .topbar { position: fixed; inset: 0 0 auto; transition: background-color .3s var(--ease), backdrop-filter .3s var(--ease); }
 .pg-imagem .topbar.is-top { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -45,7 +52,7 @@
 .visita__quadro { position: relative; max-width: 1400px; margin: 0 auto; aspect-ratio: 16 / 9; max-height: 86svh; width: 100%; border-radius: var(--r-lg); overflow: hidden; background: #000; }
 .visita__quadro img, .visita__quadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .visita__entrar { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: linear-gradient(180deg, rgba(var(--c1), .1), rgba(var(--c1), .5)); display: grid; place-items: center; cursor: pointer; font: inherit; color: #fff; }
-.visita__entrar .btn { pointer-events: none; min-height: 60px; padding: 0 32px; font-size: var(--fs-m); }
+.visita__entrar .btn { pointer-events: none; }
 .visita__entrar:hover .btn { background: #e6edf2; }
 .visita__quadro.is-open img, .visita__quadro.is-open .visita__entrar { display: none; }
 .visita__pe { max-width: 1400px; margin: var(--s-sm) auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-xs) var(--s-md); }
@@ -65,10 +72,14 @@
 .marcas__pe { display: flex; justify-content: space-between; align-items: center; gap: var(--s-md); padding: 0 var(--s-lg); font-size: var(--fs-m); }
 .marcas__pe strong { font-weight: 500; }
 .setas { display: flex; gap: var(--s-xs); }
-.setas button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.setas button { width: 46px; height: 46px; border-radius: var(--r); border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
 .setas button:hover { border-color: currentColor; }
 .setas button:disabled { opacity: .35; cursor: default; }
 .setas button:first-child svg { transform: scaleX(-1); }
+
+/* renders: maiores do que as páginas, com os cantos das outras imagens */
+.folhas--render { --alt: clamp(250px, 40vw, 560px); }
+.folhas--render img { border-radius: var(--r); box-shadow: none; }
 
 /* peças que acompanham a brochura */
 .pecas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); max-width: calc(1400px + 2 * var(--gut)); margin: var(--gut) auto 0; padding: 0 var(--gut); }
@@ -104,7 +115,6 @@
   .obra--5 img { position: static; aspect-ratio: 4 / 5; }
   .obras-sec .shead, .visita .shead { padding-inline: var(--pad); }
   .visita__quadro { aspect-ratio: 4 / 5; }
-  .visita__entrar .btn { min-height: 54px; padding: 0 24px; }
   .folhas { --alt: 58vw; }
 }
 @media (prefers-reduced-motion: reduce) { .marcas { transition: none; } }
@@ -170,3 +180,6 @@
   60.62%, 91.25% { opacity: 1; }
   96.25%, 100% { opacity: 0; }
 }
+
+/* duas objeções em vez de três */
+@media (min-width: 761px) { .obj--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
