@@ -70,6 +70,8 @@
 .setas button:disabled { opacity: .35; cursor: default; }
 .setas button:first-child svg { transform: scaleX(-1); }
 
+/* renders: o fundo roxo dos outros painéis, igual em todos os empreendimentos */
+.marcas--roxo { --cor: var(--c1); --sobre: #fff; background: var(--grad-principal); }
 /* renders: maiores do que as páginas, com os cantos das outras imagens */
 .folhas--render { --alt: clamp(250px, 40vw, 560px); }
 .folhas--render img { border-radius: var(--r); box-shadow: none; }

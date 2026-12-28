@@ -49,8 +49,10 @@
         t.tabIndex = n === i ? 0 : -1;
         panels[n].hidden = n !== i;
       });
-      box.style.setProperty('--cor', tabs[i].dataset.cor);
-      box.style.setProperty('--sobre', tabs[i].dataset.sobre);
+      if (tabs[i].dataset.cor) {
+        box.style.setProperty('--cor', tabs[i].dataset.cor);
+        box.style.setProperty('--sobre', tabs[i].dataset.sobre);
+      }
       pe.replaceChildren(Object.assign(document.createElement('strong'), { textContent: tabs[i].textContent }), ', ' + tabs[i].dataset.promotor);
       panels[i].scrollLeft = 0;
       if (focus) tabs[i].focus();
