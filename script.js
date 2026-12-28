@@ -222,6 +222,29 @@
     new Lenis({ lerp: 0.14, autoRaf: true, anchors: true });
   }
 
+  // ---------- Perguntas frequentes: abrem e fecham com suavidade; sem JS, o <details> funciona na mesma ----------
+  document.querySelectorAll('.faq details').forEach(d => {
+    const summary = d.querySelector('summary');
+    let anim = null;
+    summary.addEventListener('click', ev => {
+      if (!d.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      ev.preventDefault();
+      const from = d.offsetHeight; // a meio de uma animação, continua da altura atual
+      const opening = !d.open || d.classList.contains('is-closing');
+      if (anim) anim.cancel();
+      d.open = true;
+      d.classList.toggle('is-closing', !opening);
+      const to = opening ? d.offsetHeight : summary.offsetHeight + d.offsetHeight - d.clientHeight;
+      d.classList.add('is-moving');
+      anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 500, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      anim.onfinish = () => {
+        if (!opening) d.open = false;
+        d.classList.remove('is-closing', 'is-moving');
+        anim = null;
+      };
+    });
+  });
+
   // ---------- WhatsApp ----------
   document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track('whatsapp_click', { where: a.dataset.track })));
 
