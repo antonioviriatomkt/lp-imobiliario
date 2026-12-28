@@ -181,3 +181,6 @@
 
 /* vídeo da Sales App na mesma janela */
 .janela__video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; object-fit: cover; }
+
+/* o título da abertura parte sempre antes de «empreendimentos icónicos» */
+.abre h1 span { display: inline-block; }
