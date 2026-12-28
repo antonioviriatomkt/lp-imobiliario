@@ -1,13 +1,6 @@
 /* Viriato · páginas por público (imagem, venda, inicio, arquitetura).
    Usa os tokens de styles.css; aqui só está o que é novo. */
 
-/* ---------- botões: a forma de viriato.com.pt (cantos de 15px, 54px de altura) ---------- */
-:root { --r-pill: var(--r); }
-.btn, .btn--primary { min-height: 54px; padding-inline: 25px; }
-.topbar .btn { min-height: 46px; padding-inline: 20px; }
-.vsl__disc { border-radius: var(--r); }
-@media (max-width: 760px) { .topbar .btn--wa { padding-inline: 0; } }
-
 /* ---------- abertura: um render em ecrã inteiro, com o título no céu ---------- */
 .pg-imagem .topbar { position: fixed; inset: 0 0 auto; transition: background-color .3s var(--ease), backdrop-filter .3s var(--ease); }
 .pg-imagem .topbar.is-top { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -62,7 +55,7 @@
 @media (min-width: 1449px) { .marcas { max-width: 1400px; margin-inline: auto; } }
 .marcas__tabs { display: flex; gap: var(--s-xs); overflow-x: auto; scrollbar-width: none; padding: 4px var(--s-lg); }
 .marcas__tabs::-webkit-scrollbar, .folhas::-webkit-scrollbar { display: none; }
-.marcas__tabs button { flex: none; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; font: inherit; font-size: var(--fs-s); font-weight: 500; cursor: pointer; }
+.marcas__tabs button { flex: none; min-height: 44px; padding: 0 18px; border-radius: var(--r); border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; font: inherit; font-size: var(--fs-s); font-weight: 500; cursor: pointer; }
 .marcas__tabs button:hover { border-color: currentColor; }
 .marcas__tabs [aria-selected="true"] { background: var(--sobre); border-color: var(--sobre); color: rgb(var(--cor)); }
 .marcas :focus-visible { outline-color: currentColor; }
