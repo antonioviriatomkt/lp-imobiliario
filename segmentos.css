@@ -75,7 +75,6 @@
 .peca { display: flex; flex-direction: column; margin: 0; gap: var(--s-sm); }
 .peca__img { aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; display: grid; place-items: center; background: var(--grad-principal); }
 .peca__img > img { width: 100%; height: 100%; object-fit: cover; }
-.peca__img--solta > img { width: 84%; height: 84%; object-fit: contain; }
 .janela { width: 86%; border-radius: var(--r-sm); overflow: hidden; background: #e9e4dd; box-shadow: 0 18px 44px rgba(0, 0, 0, .4); }
 .janela::before { content: ""; display: block; height: 18px; background: radial-gradient(circle at 12px 50%, #9c9489 3px, transparent 3.6px), radial-gradient(circle at 24px 50%, #9c9489 3px, transparent 3.6px), radial-gradient(circle at 36px 50%, #9c9489 3px, transparent 3.6px); }
 .janela img { width: 100%; height: auto; }
@@ -131,3 +130,43 @@
 .proof__tile--main::after { content: ""; position: absolute; inset: 0; background: rgba(var(--c1), .38); }
 .proof__tile--main .proof__nome { z-index: 1; }
 .pg-inicio .hero .lead { text-wrap: balance; }
+
+/* página dentro da janela: percorre-se sozinha, com paragens, e volta ao topo */
+.janela__pagina { aspect-ratio: 1280 / 800; overflow: hidden; }
+.janela .janela__pagina img { width: 100%; height: auto; aspect-ratio: auto; object-fit: initial; }
+@media (prefers-reduced-motion: no-preference) {
+  .janela__pagina img { animation: percorrer 19.7s cubic-bezier(.45, 0, .2, 1) infinite paused; will-change: transform; }
+  .janela__pagina.is-on img { animation-play-state: running; }
+}
+@keyframes percorrer {
+  0%, 8.12% { transform: translateY(0); }
+  14.72%, 21.32% { transform: translateY(-12.931%); }
+  29.95%, 35.53% { transform: translateY(-36.494%); }
+  40.10%, 46.70% { transform: translateY(-43.678%); }
+  54.31%, 60.41% { transform: translateY(-60.201%); }
+  64.97%, 71.57% { transform: translateY(-68.391%); }
+  80.20%, 87.82% { transform: translateY(-88.506%); }
+  100% { transform: translateY(0); }
+}
+
+/* Marketing Suite na janela: a faixa de projetos corre para o lado e abre o Villa Heaven */
+.janela__suite { position: relative; aspect-ratio: 1280 / 800; overflow: hidden; }
+.janela__suite > img { position: absolute; inset: 0; height: 100%; }
+.suite__faixa { position: absolute; left: 2.344%; top: 12%; width: 95.312%; height: 86.125%; overflow: hidden; }
+.janela .suite__faixa img { width: 118.77%; max-width: none; }
+.suite__projeto { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .suite__faixa img { animation: suite-faixa 16s cubic-bezier(.45, 0, .2, 1) infinite paused; will-change: transform; }
+  .suite__projeto { animation: suite-projeto 16s ease-in-out infinite paused; will-change: opacity; }
+  .janela__suite.is-on img { animation-play-state: running; }
+}
+@keyframes suite-faixa {
+  0%, 11.25% { transform: translateX(0); }
+  25.00%, 35.00% { transform: translateX(-15.804%); }
+  48.75%, 100% { transform: translateX(0); }
+}
+@keyframes suite-projeto {
+  0%, 56.25% { opacity: 0; }
+  60.62%, 91.25% { opacity: 1; }
+  96.25%, 100% { opacity: 0; }
+}

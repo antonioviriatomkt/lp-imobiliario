@@ -26,6 +26,10 @@
     });
   });
 
+  // ---------- sites que se percorrem sozinhos: só andam enquanto estão à vista ----------
+  const seen = new IntersectionObserver(all => all.forEach(e => e.target.classList.toggle('is-on', e.isIntersecting)), { threshold: .4 });
+  document.querySelectorAll('.janela__pagina, .janela__suite').forEach(p => seen.observe(p));
+
   // ---------- brochuras: um separador por empreendimento; o painel toma a cor da marca ----------
   document.querySelectorAll('.marcas').forEach(box => {
     const tabs = [...box.querySelectorAll('[role="tab"]')];
