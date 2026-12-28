@@ -70,8 +70,8 @@
 .setas button:disabled { opacity: .35; cursor: default; }
 .setas button:first-child svg { transform: scaleX(-1); }
 
-/* renders: o fundo roxo dos outros painéis, igual em todos os empreendimentos */
-.marcas--roxo { --cor: var(--c1); --sobre: #fff; background: var(--grad-principal); }
+/* renders: só os azuis da marca, mais claros do que o fundo da página, iguais em todos os empreendimentos */
+.marcas--azul { --cor: var(--c1); --sobre: #fff; background: radial-gradient(110% 95% at 86% 8%, rgba(66, 95, 109, .85) 0%, rgba(51, 73, 93, .4) 46%, transparent 78%), radial-gradient(90% 80% at 10% 100%, rgba(38, 76, 97, .6) 0%, transparent 70%), linear-gradient(158deg, #1b3350 0%, rgb(var(--c3)) 58%, #182f49 100%); }
 /* renders: maiores do que as páginas, com os cantos das outras imagens */
 .folhas--render { --alt: clamp(250px, 40vw, 560px); }
 .folhas--render img { border-radius: var(--r); box-shadow: none; }
