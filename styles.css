@@ -93,6 +93,7 @@ h3 { font-size: var(--fs-l); line-height: 1.3; }
 .logo svg { width: 46px; height: 48px; fill: #fff; display: block; }
 .topbar__ctas { display: flex; gap: var(--s-xs); }
 @media (max-width: 760px) { .btn--wa { padding-inline: 0; width: 44px; justify-content: center; } }
+@media (max-width: 380px) { .btn--caps { flex: none; white-space: nowrap; padding-inline: 16px; text-transform: none; letter-spacing: var(--track); } .btn--caps.btn--wa { padding-inline: 0; } } /* o botão do topo cabe numa linha */
 
 /* ---------- hero ---------- */
 .hero { padding: 0 var(--gut); }
