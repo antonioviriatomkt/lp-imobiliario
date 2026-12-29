@@ -200,10 +200,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .ident__tinta, .ident__logo { transition: none; } }
 
-/* ---------- 27 anos: logótipo e frase ---------- */
-.anos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-xl) var(--gut); align-items: center; }
-.anos img { width: 100%; max-width: 520px; height: auto; }
-@media (max-width: 760px) {
-  .anos { grid-template-columns: 1fr; gap: var(--s-lg); }
-  .anos img { max-width: 300px; }
+/* ---------- 27 anos: logótipo no canto inferior esquerdo do painel de contacto ---------- */
+.final__anos { grid-area: 1 / 1; align-self: end; width: 200px; height: auto; }
+.final__in:has(.final__anos) > .final__copy { grid-area: 1 / 1; }
+@media (max-width: 1080px) {
+  .final__in > .final__anos, .final__in:has(.final__anos) > .final__copy { grid-area: auto; }
 }
