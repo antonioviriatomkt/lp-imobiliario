@@ -12,24 +12,49 @@
   }
 
   // ---------- visita virtual: o iframe só é criado quando a pessoa entra ----------
+  const tour = (src, title) => {
+    const f = document.createElement('iframe');
+    f.src = src;
+    f.title = title;
+    f.allow = 'fullscreen; autoplay; gyroscope; accelerometer; magnetometer; xr-spatial-tracking';
+    f.allowFullscreen = true;
+    return f;
+  };
+  // no telemóvel abre por cima da página, em ecrã inteiro; fecha no botão, com Esc ou com o «voltar»
+  const popup = (src, title) => {
+    const d = document.createElement('dialog');
+    d.className = 'pop';
+    d.setAttribute('aria-label', title);
+    d.innerHTML = '<div class="pop__topo"><p>Visita virtual V-SHOW®</p><button type="button">Fechar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>';
+    const f = tour(src, title);
+    d.append(f);
+    document.body.append(d);
+    const back = () => d.close();
+    d.querySelector('button').addEventListener('click', () => d.close());
+    d.addEventListener('close', () => {
+      removeEventListener('popstate', back);
+      document.documentElement.classList.remove('tem-pop');
+      d.remove();
+      if (history.state && history.state.pop) history.back();
+    });
+    history.pushState({ pop: true }, '');
+    addEventListener('popstate', back);
+    document.documentElement.classList.add('tem-pop');
+    d.showModal();
+  };
   document.querySelectorAll('.visita__quadro').forEach(box => {
+    const { src, pop, title } = box.dataset;
+    const small = matchMedia('(max-width: 760px)');
     box.querySelector('.visita__entrar').addEventListener('click', () => {
-      // no telemóvel a visita abre em ecrã inteiro, num separador próprio
-      if (matchMedia('(max-width: 760px)').matches) {
-        window.open(box.dataset.src, '_blank', 'noopener');
-        track('tour_open', { tour: box.dataset.title });
-        return;
-      }
-      const f = document.createElement('iframe');
-      f.src = box.dataset.src;
-      f.title = box.dataset.title;
-      f.allow = 'fullscreen; autoplay; gyroscope; accelerometer; magnetometer; xr-spatial-tracking';
-      f.allowFullscreen = true;
+      track('tour_open', { tour: title });
+      if (small.matches) return popup(pop, title);
+      const f = tour(src, title);
       box.append(f);
       box.classList.add('is-open');
       f.focus();
-      track('tour_open', { tour: box.dataset.title });
     });
+    const link = box.parentElement.querySelector('.visita__pe a');
+    if (link) link.addEventListener('click', e => { if (small.matches) { e.preventDefault(); popup(pop, title); } });
   });
 
   // ---------- sites que se percorrem sozinhos: só andam enquanto estão à vista ----------
