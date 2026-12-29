@@ -14,6 +14,12 @@
   // ---------- visita virtual: o iframe só é criado quando a pessoa entra ----------
   document.querySelectorAll('.visita__quadro').forEach(box => {
     box.querySelector('.visita__entrar').addEventListener('click', () => {
+      // no telemóvel a visita abre em ecrã inteiro, num separador próprio
+      if (matchMedia('(max-width: 760px)').matches) {
+        window.open(box.dataset.src, '_blank', 'noopener');
+        track('tour_open', { tour: box.dataset.title });
+        return;
+      }
       const f = document.createElement('iframe');
       f.src = box.dataset.src;
       f.title = box.dataset.title;
@@ -79,7 +85,7 @@
         box.style.setProperty('--cor', tabs[i].dataset.cor);
         box.style.setProperty('--sobre', tabs[i].dataset.sobre);
       }
-      pe.replaceChildren(Object.assign(document.createElement('strong'), { textContent: tabs[i].textContent }), ', ' + tabs[i].dataset.promotor);
+      pe.replaceChildren(Object.assign(document.createElement('strong'), { textContent: tabs[i].textContent }), Object.assign(document.createElement('span'), { className: 'virgula', textContent: ', ' }), tabs[i].dataset.promotor);
       panels[i].scrollLeft = 0;
       if (focus) tabs[i].focus();
       ends();

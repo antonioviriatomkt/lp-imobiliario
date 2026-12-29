@@ -109,6 +109,10 @@
   .obras-sec .shead, .visita .shead { padding-inline: var(--pad); }
   .visita__quadro { aspect-ratio: 4 / 5; }
   .folhas { --alt: 58vw; }
+  .marcas__pe { gap: var(--s-sm); }
+  .marcas__nome { font-size: 14px; }
+  .marcas__nome strong { display: block; font-size: var(--fs-m); } /* projeto em cima, promotora por baixo */
+  .marcas__nome .virgula { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .marcas { transition: none; } }
 
@@ -199,10 +203,3 @@
   .ident__cores button { min-height: 104px; padding: var(--s-sm); }
 }
 @media (prefers-reduced-motion: reduce) { .ident__tinta, .ident__logo { transition: none; } }
-
-/* ---------- 27 anos: logótipo no canto inferior esquerdo do painel de contacto ---------- */
-.final__anos { grid-area: 1 / 1; align-self: end; width: 200px; height: auto; }
-.final__in:has(.final__anos) > .final__copy { grid-area: 1 / 1; }
-@media (max-width: 1080px) {
-  .final__in > .final__anos, .final__in:has(.final__anos) > .final__copy { grid-area: auto; }
-}
