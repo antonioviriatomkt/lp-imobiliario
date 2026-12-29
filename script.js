@@ -100,19 +100,9 @@
     });
   });
 
-  // ---------- VSL ----------
-  const vsl = document.querySelector('.vsl');
+  // ---------- filme de abertura: corre sozinho, sem som; com movimento reduzido fica parado ----------
   const video = document.getElementById('vsl');
-  const play = vsl?.querySelector('.vsl__play');
-  if (play && video) {
-    play.addEventListener('click', () => {
-      video.muted = false; video.loop = false; video.currentTime = 0; video.controls = true;
-      video.play().catch(() => {});
-      vsl.classList.add('is-playing');
-      track('vsl_play');
-    });
-  }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches && video) { video.removeAttribute('autoplay'); video.pause(); }
+  if (video && matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
 
   // ---------- Sistema: pontos que indicam (e escolhem) o cartão, quando os cartões passam de lado ----------
   const phases = document.querySelector('.phases');

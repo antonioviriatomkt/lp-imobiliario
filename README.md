@@ -8,7 +8,7 @@ Estática, sem build: `index.html` + `styles.css` + `script.js` + `assets/`. Dep
 - **Estrutura e copy:** documento «Viriato real estate LP: structure and copy proposal» (11 blocos; 1–5 página core, 6–11 página extendida).
 - **Formulário:** um só passo (nome, empresa, email, telefone opcional, consentimento). Envia JSON para
   `ENDPOINT` em `script.js`; vazio = só mostra a confirmação. Guarda UTMs e click IDs. Eventos no `dataLayer`:
-  `form_start`, `generate_lead`, `vsl_play`, `whatsapp_click`.
+  `form_start`, `generate_lead`, `whatsapp_click`.
 - **VSL:** enquanto o corte de 2–3 min não existe, o leitor passa `assets/video/reel.mp4`. Trocar o `src` e o `poster` em `index.html`.
 - `noindex` ligado (meta + cabeçalho) até ir para o domínio final.
 
