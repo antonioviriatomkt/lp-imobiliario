@@ -13,7 +13,7 @@ Estática, sem build: `index.html` + `styles.css` + `script.js` + `assets/`. Dep
 - `noindex` ligado (meta + cabeçalho) até ir para o domínio final.
 
 ## Páginas por público
-Mesmo sistema visual; o que é novo está em `segmentos.css` e `segmentos.js`. `/rascunhos` tem a lista (só para uso interno: apagar antes de publicar).
+Mesmo sistema visual; o que é novo está em `segmentos.css` e `segmentos.js`.
 
 | Endereço | Público | O que muda |
 |---|---|---|
@@ -22,7 +22,7 @@ Mesmo sistema visual; o que é novo está em `segmentos.css` e `segmentos.js`. `
 | `/inicio` | Promotores pequenos ou a começar | Marca e brochuras, «sem licença» primeiro, número de frações e fase no formulário |
 | `/arquitetura` | Ateliês | Imagens com crédito do arquiteto, visita virtual e filme |
 
-- Renders: `assets/img/obras/`, das páginas Work de viriato.com.pt. Brochuras: `assets/img/brochuras/`, da Marketing Suite (viriato.com.pt/aw).
+- Renders: `assets/img/obras/`, das páginas Work de viriato.com.pt. Brochuras: `assets/img/brochuras/`, da Marketing Suite (viriato.com.pt/aw); Evergreen Pure, da brochura em upinvestments.pt.
 - Identidade Villa Heaven: `assets/img/identidade/` (fotografia e logótipo SVG).
 - V-SHOW® leva sempre o símbolo ®.
 - Cabeçalho, rodapé e formulário repetem-se em cada página: uma alteração tem de ser feita em todas.
