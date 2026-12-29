@@ -19,11 +19,14 @@
   // ---------- formulário (duas instâncias, mesmo template) ----------
   const tpl = document.getElementById('tpl-form');
   document.querySelectorAll('[data-form-slot]').forEach((slot, i) => {
-    slot.replaceWith(tpl.content.cloneNode(true));
+    const copy = tpl.content.cloneNode(true);
+    // data-form-slot="final": diz onde está o formulário nas páginas que só têm um
+    copy.querySelector('.pform').dataset.where = slot.dataset.formSlot || (i === 0 ? 'hero' : 'final');
+    slot.replaceWith(copy);
   });
 
-  document.querySelectorAll('.pform').forEach((form, i) => {
-    const where = i === 0 ? 'hero' : 'final';
+  document.querySelectorAll('.pform').forEach(form => {
+    const where = form.dataset.where;
     // ids únicos para as duas cópias
     form.querySelectorAll('input').forEach(el => { el.id = `${where}-${el.name}`; });
     const pane = form.querySelector('.pform__pane');
@@ -241,7 +244,7 @@
   // ---------- CTA fixo no telemóvel: aparece quando nenhum formulário está à vista ----------
   const cta = document.querySelector('.mobilecta');
   const forms = [...document.querySelectorAll('.formcard')];
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero, .abre');
   const vis = new Map();
   const upd = () => cta.classList.toggle('is-on', ![...vis.values()].some(Boolean));
   const io2 = new IntersectionObserver(entries => { entries.forEach(en => vis.set(en.target, en.isIntersecting)); upd(); });

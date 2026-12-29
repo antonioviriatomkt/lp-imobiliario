@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lançamos o seu empreendimento consigo · Viriato</title>
+<meta name="description" content="Uma só equipa para a marca, as imagens, o site e as campanhas, à medida do seu projeto.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lançamos o seu empreendimento consigo · Viriato">
+<meta property="og:description" content="Uma só equipa para a marca, as imagens, o site e as campanhas, à medida do seu projeto.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/segmentos.css">
+</head>
+<body class="pg-inicio">
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<!-- Logótipo, reutilizado via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 126 131"><path d="M73.1,26.8l33.3,14L95.1,55.9L73.1,26.8z M52.7,0.1L42.3,13.6L84.5,70l-31.1,41.3L11.2,55.1l-11,14.7L46,131h13.8l35.2-46.8 l20.4,26.5L125.7,97l-20-27l17.5-23.3l-5.9-20.5L52.7,0.1z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="logo" href="#top" aria-label="Viriato"><svg><use href="#logo"/></svg></a>
+    <div class="topbar__ctas">
+      <a class="btn btn--ghost btn--caps btn--wa" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20tenho%20um%20empreendimento%20para%20lan%C3%A7ar." target="_blank" rel="noopener" data-track="whatsapp_topbar" aria-label="Falar por WhatsApp"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg><span class="hide-sm">WhatsApp</span></a>
+      <a class="btn btn--light btn--caps" href="#proposta">Entrar em contacto</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- 1–4 · Headline, sub-headline, VSL e formulário -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="hero__panel">
+      <div class="hero__head">
+        <p class="eyebrow">Iconic. And sold.</p>
+        <h1 id="h-hero">Lançamos o seu empreendimento consigo, da marca à venda.</h1>
+        <p class="lead">Uma só equipa para a marca, as imagens, o site e as campanhas, à medida do seu projeto.</p>
+      </div>
+
+      <div class="hero__grid">
+        <figure class="vsl">
+          <div class="vsl__frame">
+            <!-- VSL: quando o corte de 2–3 min estiver pronto, trocar o src abaixo (e o poster). Até lá, passa o reel de obra. -->
+            <video id="vsl" playsinline muted loop autoplay preload="metadata" poster="/assets/img/reel-poster.webp">
+              <source src="/assets/video/reel-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+              <source src="/assets/video/reel.mp4" type="video/mp4">
+            </video>
+          </div>
+        </figure>
+
+        <div class="formcard" id="proposta">
+          <!-- O formulário é montado a partir do <template id="tpl-form"> -->
+          <div data-form-slot></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Dor -->
+  <section class="sec sec--band" aria-labelledby="h-dor">
+    <div class="band">
+      <div class="wrap">
+        <header class="sec__head">
+          <h2 id="h-dor">O que falta para começar a vender</h2>
+        </header>
+        <ol class="pain">
+          <li>Tem o projeto, mas ainda não tem marca nem material de venda.</li>
+          <li>Está à espera da licença, e o lançamento fica parado.</li>
+          <li>O seu site mostra obra feita, mas não vende casas.</li>
+        </ol>
+        <div class="sec__foot">
+          <p class="muted">Tratamos do lançamento consigo, desde o início, para que possa continuar concentrado na obra.</p>
+          <a class="btn btn--primary" href="#proposta"><span>Entrar em contacto</span><svg class="ico"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frase de ligação entre a dor e o plano -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="claim">Um único parceiro, à medida do seu projeto, para lançar, vender cedo e acompanhar o comprador até à entrega das chaves.</p>
+    </div>
+  </section>
+
+  <!-- 6 · Plano -->
+  <section class="sec sec--band" aria-labelledby="h-plano">
+    <div class="band">
+      <div class="wrap">
+        <header class="sec__head">
+          <h2 id="h-plano">O nosso sistema</h2>
+        </header>
+        <div class="phases">
+          <article class="phase">
+            <h3 class="phase__name">Launch</h3>
+            <div class="phase__img"><img src="/assets/img/sistema-launch.svg" alt="Filme, landing page e brochura do empreendimento" loading="lazy" width="387" height="230"></div>
+            <p class="phase__lead">Tudo o que o projeto precisa para chegar ao mercado.</p>
+            <p class="phase__desc">Criamos a marca do empreendimento e, se ainda não tiver, a sua marca como promotor. Depois, todo o material de venda: renders, filme, brochura e landing page.</p>
+          </article>
+          <article class="phase">
+            <h3 class="phase__name">Growth</h3>
+            <div class="phase__img"><img src="/assets/img/sistema-growth.svg" alt="Publicação do promotor, funil comercial e comprador confirmado" loading="lazy" width="387" height="230"></div>
+            <p class="phase__lead">A estratégia digital que atrai compradores até à última fração.</p>
+            <p class="phase__desc">Atraímos procura qualificada nos canais certos para o seu comprador, com campanhas, redes sociais, imprensa e atualizações de obra, e acompanhamo-lo até à escritura.</p>
+          </article>
+          <article class="phase">
+            <h3 class="phase__name">Experience</h3>
+            <div class="phase__img"><img src="/assets/img/sistema-experience.svg" alt="Visita virtual a uma sala de estar" loading="lazy" width="387" height="230"></div>
+            <p class="phase__lead">O comprador explora o projeto, em vez de apenas o imaginar.</p>
+            <p class="phase__desc">Damos a quem vende, seja a sua equipa ou uma mediadora, visitas virtuais, uma app com disponibilidades ao vivo e uma Marketing Suite, com formação incluída.</p>
+          </article>
+        </div>
+        <div class="phases__dots" role="group" aria-label="Fases do sistema">
+          <button type="button" aria-label="Ver Launch" aria-current="true"></button>
+          <button type="button" aria-label="Ver Growth"></button>
+          <button type="button" aria-label="Ver Experience"></button>
+        </div>
+        <div class="sec__foot">
+          <a class="btn btn--primary" href="#proposta"><span>Entrar em contacto</span><svg class="ico"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marcas e brochuras: o que um lançamento passa a ter -->
+  <section class="sec" aria-labelledby="h-marcas">
+    <div class="wrap">
+      <div class="shead">
+        <h2 id="h-marcas">Cada projeto com a sua identidade</h2>
+        <p class="lead">Nome, cores, imagens e brochura que pertencem só a esse empreendimento.</p>
+      </div>
+    </div>
+    <div class="marcas">
+      <div class="marcas__tabs" role="tablist" aria-label="Brochuras por empreendimento">
+        <button type="button" role="tab" id="t-nv" aria-controls="p-nv" aria-selected="true" data-cor="198, 186, 134" data-sobre="rgb(11, 18, 32)" data-promotor="Byliving">Natura Village</button>
+        <button type="button" role="tab" id="t-ap" aria-controls="p-ap" aria-selected="false" data-cor="82, 74, 36" data-sobre="#fff" data-promotor="VA Properties">Atlantic Pearl</button>
+        <button type="button" role="tab" id="t-ac4" aria-controls="p-ac4" aria-selected="false" data-cor="208, 200, 194" data-sobre="rgb(11, 18, 32)" data-promotor="VA Properties">Andrade Corvo 4</button>
+        <button type="button" role="tab" id="t-vh" aria-controls="p-vh" aria-selected="false" data-cor="196, 152, 107" data-sobre="rgb(11, 18, 32)" data-promotor="VA Properties">Villa Heaven</button>
+        <button type="button" role="tab" id="t-sg" aria-controls="p-sg" aria-selected="false" data-cor="79, 53, 43" data-sobre="#fff" data-promotor="VA Properties">Serralves Garden</button>
+      </div>
+      <div class="folhas" role="tabpanel" id="p-nv" aria-labelledby="t-nv" tabindex="0">
+        <img src="/assets/img/brochuras/nv-1.webp" alt="Capa da brochura Natura Village" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/nv-3.webp" srcset="/assets/img/brochuras/nv-3-p.webp 700w, /assets/img/brochuras/nv-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-4.webp" srcset="/assets/img/brochuras/nv-4-p.webp 700w, /assets/img/brochuras/nv-4.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-10.webp" srcset="/assets/img/brochuras/nv-10-p.webp 700w, /assets/img/brochuras/nv-10.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-14.webp" srcset="/assets/img/brochuras/nv-14-p.webp 700w, /assets/img/brochuras/nv-14.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-5.webp" srcset="/assets/img/brochuras/nv-5-p.webp 700w, /assets/img/brochuras/nv-5.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="folhas" role="tabpanel" id="p-ap" aria-labelledby="t-ap" tabindex="0" hidden>
+        <img src="/assets/img/brochuras/ap-1.webp" alt="Capa da brochura Atlantic Pearl" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/ap-3.webp" srcset="/assets/img/brochuras/ap-3-p.webp 700w, /assets/img/brochuras/ap-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Atlantic Pearl" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ap-4.webp" srcset="/assets/img/brochuras/ap-4-p.webp 700w, /assets/img/brochuras/ap-4.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Atlantic Pearl" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ap-10.webp" srcset="/assets/img/brochuras/ap-10-p.webp 700w, /assets/img/brochuras/ap-10.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Atlantic Pearl" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ap-8.webp" srcset="/assets/img/brochuras/ap-8-p.webp 700w, /assets/img/brochuras/ap-8.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Atlantic Pearl" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ap-11.webp" srcset="/assets/img/brochuras/ap-11-p.webp 700w, /assets/img/brochuras/ap-11.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Atlantic Pearl" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="folhas" role="tabpanel" id="p-ac4" aria-labelledby="t-ac4" tabindex="0" hidden>
+        <img src="/assets/img/brochuras/ac4-1.webp" alt="Capa da brochura Andrade Corvo 4" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/ac4-3.webp" srcset="/assets/img/brochuras/ac4-3-p.webp 700w, /assets/img/brochuras/ac4-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Andrade Corvo 4" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ac4-7.webp" srcset="/assets/img/brochuras/ac4-7-p.webp 700w, /assets/img/brochuras/ac4-7.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Andrade Corvo 4" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ac4-10.webp" srcset="/assets/img/brochuras/ac4-10-p.webp 700w, /assets/img/brochuras/ac4-10.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Andrade Corvo 4" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ac4-17.webp" srcset="/assets/img/brochuras/ac4-17-p.webp 700w, /assets/img/brochuras/ac4-17.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Andrade Corvo 4" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/ac4-5.webp" srcset="/assets/img/brochuras/ac4-5-p.webp 700w, /assets/img/brochuras/ac4-5.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Andrade Corvo 4" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="folhas" role="tabpanel" id="p-vh" aria-labelledby="t-vh" tabindex="0" hidden>
+        <img src="/assets/img/brochuras/vh-1.webp" alt="Capa da brochura Villa Heaven" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/vh-3.webp" srcset="/assets/img/brochuras/vh-3-p.webp 700w, /assets/img/brochuras/vh-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-5.webp" srcset="/assets/img/brochuras/vh-5-p.webp 700w, /assets/img/brochuras/vh-5.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-8.webp" srcset="/assets/img/brochuras/vh-8-p.webp 700w, /assets/img/brochuras/vh-8.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-20.webp" srcset="/assets/img/brochuras/vh-20-p.webp 700w, /assets/img/brochuras/vh-20.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-7.webp" srcset="/assets/img/brochuras/vh-7-p.webp 700w, /assets/img/brochuras/vh-7.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="folhas" role="tabpanel" id="p-sg" aria-labelledby="t-sg" tabindex="0" hidden>
+        <img src="/assets/img/brochuras/sg-1.webp" alt="Capa da brochura Serralves Garden" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/sg-4.webp" srcset="/assets/img/brochuras/sg-4-p.webp 700w, /assets/img/brochuras/sg-4.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-5.webp" srcset="/assets/img/brochuras/sg-5-p.webp 700w, /assets/img/brochuras/sg-5.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-16.webp" srcset="/assets/img/brochuras/sg-16-p.webp 700w, /assets/img/brochuras/sg-16.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-10.webp" srcset="/assets/img/brochuras/sg-10-p.webp 700w, /assets/img/brochuras/sg-10.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-3.webp" srcset="/assets/img/brochuras/sg-3-p.webp 700w, /assets/img/brochuras/sg-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="marcas__pe">
+        <p class="marcas__nome"><strong>Natura Village</strong>, Byliving</p>
+        <div class="setas"><button type="button" aria-label="Páginas anteriores"><svg class="ico"><use href="#arrow"/></svg></button><button type="button" aria-label="Páginas seguintes"><svg class="ico"><use href="#arrow"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6b · Parede de palavras (ref. elephant-skin.com): cada palavra mostra um projeto. Só em computador, com rato -->
+  <section class="sec words" aria-labelledby="h-palavras">
+    <div class="wrap">
+      <h2 id="h-palavras" class="sr-only">Tudo o que fazemos</h2>
+      <ul class="words__list">
+        <li data-img="estrategia"><span>Estratégia</span></li>
+        <li data-img="marca"><span>Marca</span></li>
+        <li data-img="posicionamento"><span>Posicionamento</span></li>
+        <li data-img="filme"><span>Filme</span></li>
+        <li data-img="pre-lancamento"><span>Pré-lançamento</span></li>
+        <li data-img="fotografia"><span>Fotografia</span></li>
+        <li data-img="imagens-cgi"><span>Imagens CGI</span></li>
+        <li data-img="brochura"><span>Brochura</span></li>
+        <li data-img="landing-page"><span>Landing page</span></li>
+        <li data-img="crm"><span>CRM</span></li>
+        <li data-img="campanhas"><span>Campanhas</span></li>
+        <li data-img="redes-sociais"><span>Redes sociais</span></li>
+        <li data-img="disponibilidades"><span>Disponibilidades</span></li>
+        <li data-img="captacao"><span>Captação</span></li>
+        <li data-img="visitas-virtuais"><span>Visitas virtuais</span></li>
+        <li data-img="imprensa"><span>Imprensa</span></li>
+        <li data-img="marketing-suite"><span>Marketing Suite</span></li>
+        <li data-img="v-show"><span>V-SHOW®</span></li>
+        <li data-img="obra"><span>Atualizações de obra</span></li>
+        <li data-img="lancamento"><span>Lançamento</span></li>
+        <li data-img="pos-venda"><span>Pós-venda</span></li>
+        <li data-img="formacao"><span>Formação</span></li>
+        <li data-img="chaves"><span>Entrega das chaves</span></li>
+      </ul>
+    </div>
+    <div class="words__pic" aria-hidden="true"></div>
+  </section>
+
+  <!-- 7 · Três objeções -->
+  <section class="sec" aria-labelledby="h-obj">
+    <div class="wrap">
+      <h2 id="h-obj" class="sr-only">Dúvidas frequentes antes de começar</h2>
+      <div class="obj">
+        <article class="card">
+          <p class="card__q">«Ainda não temos licença.»</p>
+          <p>É a melhor altura para começar. Preparamos o pré-lançamento dentro do enquadramento legal de cada fase, para que haja procura qualificada no dia em que abre a comercialização.</p>
+        </article>
+        <article class="card">
+          <p class="card__q">«O projeto é pequeno demais.»</p>
+          <p>Não vendemos pacotes rígidos. Launch, Growth e Experience são calibrados à escala e à margem de cada projeto.</p>
+        </article>
+        <article class="card">
+          <p class="card__q">«Já temos agência de marketing.»</p>
+          <p>O problema raramente é falta de fornecedores, é falta de integração. Alinhamos marca, captação e pós-venda e equipamos a sua equipa ou mediadora para fechar mais depressa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Prova: mosaico que se afasta com o scroll (ref. criticalflytech.com) -->
+  <section class="sec proof" aria-labelledby="h-prova">
+    <div class="proof__track">
+      <div class="proof__stick">
+        <div class="proof__grid">
+          <div class="proof__row">
+            <div class="proof__tile"><img src="/assets/img/obras/andrade-corvo-4.webp" alt="" loading="lazy"><p class="proof__nome">Andrade Corvo 4, VA Properties</p></div>
+            <div class="proof__tile"><img src="/assets/img/obras/villa-heaven-piscina.webp" alt="" loading="lazy"><p class="proof__nome">Villa Heaven, VA Properties</p></div>
+          </div>
+          <div class="proof__row">
+            <div class="proof__tile proof__tile--half"><img src="/assets/img/natura-village.webp" alt="" loading="lazy"><p class="proof__nome">Natura Village, Byliving</p></div>
+            <div class="proof__tile proof__tile--main"><img src="/assets/img/obras/atlantic-pearl.webp" alt="" loading="lazy"><p class="proof__nome">Atlantic Pearl, VA Properties</p></div>
+            <div class="proof__tile proof__tile--half"><img src="/assets/img/obras/sal-avenida.webp" alt="" loading="lazy"><p class="proof__nome">Sal Avenida, Salgueiros Investimentos</p></div>
+          </div>
+          <div class="proof__row">
+            <div class="proof__tile"><img src="/assets/img/obras/sao-sebastiao-81.webp" alt="" loading="lazy"><p class="proof__nome">São Sebastião 81, VA Properties</p></div>
+            <div class="proof__tile"><img src="/assets/img/obras/torre-terraco.webp" alt="" loading="lazy"><p class="proof__nome">Torre, Vanguard Properties</p></div>
+          </div>
+        </div>
+        <div class="proof__text">
+          <h2 id="h-prova">Cada lançamento feito à medida<span class="hide-sm"> do comprador final.</span></h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Clientes -->
+  <section class="sec" aria-labelledby="h-clientes">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 id="h-clientes">27 anos de experiência</h2>
+        <p class="lead">Promotores que confiam no nosso trabalho</p>
+      </header>
+      <ul class="logos">
+        <li><img src="/assets/img/clientes/varandas-do-moinho.webp" alt="Varandas do Moinho, da Panóplia Urbana" width="520" height="107" style="--w:190px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/loureiro-firm.svg" alt="Loureiro Firm" width="171" height="49" style="--w:161px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/salgueiros-investimentos.webp" alt="Salgueiros Investimentos" width="480" height="127" style="--w:167px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/up-investments.svg" alt="UP Investments" width="301" height="53" style="--w:205px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/va-properties.svg" alt="VA Properties" width="1644" height="378" style="--w:179px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/am48.svg" alt="AM48" width="180" height="38" style="--w:187px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/vanguard-properties.webp" alt="Vanguard Properties" width="480" height="109" style="--w:166px" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 · CTA final -->
+  <section class="sec" aria-labelledby="h-final">
+    <div class="final">
+     <div class="final__in">
+      <div class="final__copy">
+        <h2 id="h-final">Tem um empreendimento para lançar?</h2>
+        <p class="lead">Deixe-nos os seus contactos. Respondemos em 24 horas com os próximos passos para o seu empreendimento.</p>
+        <a class="btn btn--ghost" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20tenho%20um%20empreendimento%20para%20lan%C3%A7ar." target="_blank" rel="noopener" data-track="whatsapp_final"><svg class="ico"><use href="#wa"/></svg>Prefere falar já? WhatsApp</a>
+      </div>
+      <div class="formcard" id="proposta-final">
+        <div data-form-slot></div>
+      </div>
+     </div>
+    </div>
+  </section>
+
+  <!-- 11 · FAQ -->
+  <section class="sec sec--last" aria-labelledby="h-faq">
+    <div class="wrap faqwrap">
+      <header class="sec__head">
+        <h2 id="h-faq">Perguntas frequentes</h2>
+      </header>
+      <div class="faq">
+        <details><summary>Quanto custa?</summary><p>O valor varia muito de projeto para projeto. Depende sobretudo do número de frações, do segmento a que se dirige e do calendário. Depois do formulário, recebe uma proposta detalhada.</p></details>
+        <details><summary>Em que fase devemos começar?</summary><p>Quanto mais cedo, melhor. Podemos começar antes da licença, em pré-lançamento.</p></details>
+        <details><summary>O que preciso de ter pronto?</summary><p>Basta a localização, o número de frações e os desenhos que já existirem. O resto definimos em conjunto.</p></details>
+        <details><summary>Trabalham com a nossa mediadora?</summary><p>Sim. Equipamos a sua equipa ou mediadora com os materiais e as ferramentas de venda.</p></details>
+        <details><summary>Quantas revisões estão incluídas?</summary><p>Duas rondas de revisão por peça.</p></details>
+        <details><summary>Trabalham fora de Portugal?</summary><p>Sim, remotamente. Quando é preciso estar no local, avaliamos em conjunto.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé: o mesmo de viriato.com.pt -->
+<footer class="foot">
+  <nav class="foot__col foot__nav" aria-label="Site da Viriato">
+    <ul>
+      <li><a href="https://viriato.com.pt/pt/servicos" target="_blank" rel="noopener">Think 360º</a></li>
+      <li><a href="https://viriato.com.pt/pt/servicos/v-show" target="_blank" rel="noopener">V-SHOW®</a></li>
+      <li><a href="https://viriato.com.pt/pt/servicos/imagens-cgi" target="_blank" rel="noopener">Imagens CGI</a></li>
+      <li><a href="https://viriato.com.pt/pt/servicos/maxview" target="_blank" rel="noopener">MAXVIEW®</a></li>
+      <li><a href="https://viriato.com.pt/pt/work" target="_blank" rel="noopener">Work</a></li>
+      <li><a href="https://viriato.com.pt/pt/sobre" target="_blank" rel="noopener">Viriato</a></li>
+      <li><a href="https://viriato.com.pt/pt/contactos" target="_blank" rel="noopener">Contactos</a></li>
+    </ul>
+  </nav>
+
+  <div class="foot__brand">
+    <img class="foot__bg" src="/assets/img/rodape.webp" alt="" width="800" height="800" loading="lazy">
+    <svg class="foot__logo" viewBox="0 0 126 186" role="img" aria-label="Viriato"><path d="M73.1,26.8l33.3,14L95.1,55.9L73.1,26.8z M52.7,0.1L42.3,13.6L84.5,70l-31.1,41.3L11.2,55.1l-11,14.7L46,131h13.8l35.2-46.8 l20.4,26.5L125.7,97l-20-27l17.5-23.3l-5.9-20.5L52.7,0.1z"/><path d="M107.5,176.8c0,2.5,0.8,4.7,2.6,6.5c1.7,1.8,3.9,2.7,6.5,2.7c2.6,0,4.8-0.9,6.5-2.7c1.7-1.8,2.6-3.9,2.6-6.5 c0-2.6-0.9-4.7-2.6-6.5c-1.7-1.8-3.9-2.7-6.5-2.7c-2.6,0-4.8,0.9-6.5,2.7C108.4,172.1,107.5,174.3,107.5,176.8 M112.7,180.9 c-1-1.1-1.5-2.5-1.5-4.1c0-1.7,0.5-3,1.5-4.1c1-1.1,2.3-1.6,3.9-1.6c1.6,0,2.8,0.6,3.9,1.6c1,1.1,1.6,2.5,1.6,4.1 c0,1.7-0.5,3-1.6,4.1c-1,1.1-2.3,1.6-3.9,1.6C115,182.6,113.7,182,112.7,180.9 M87.8,171.3h5.5v14.3h3.6v-14.3h5.6v-3.2H87.8V171.3z M75.8,172.5l2.6,6.1h-5.1L75.8,172.5z M70.4,185.6l1.7-4.1h7.4l1.7,4.1h3.8L77.6,168h-3.5l-7.5,17.6H70.4z M60.8,168.1h-3.6v17.5 h3.6V168.1z M38.9,171.2h4.3c1.6,0,2.6,0.8,2.6,2.1c0,1.4-1,2.1-2.6,2.1h-4.3V171.2z M38.9,185.6v-7.1h3l5.1,7.1h4.2l-5.4-7.5 c2.3-0.7,3.6-2.5,3.6-4.9c0-1.5-0.5-2.8-1.6-3.7c-1.1-1-2.6-1.5-4.4-1.5h-8.1v17.5H38.9z M27.7,168.1h-3.6v17.5h3.6V168.1z M10.8,185.7l7.4-17.6h-3.9l-5.1,12.6L4,168.1H0l7.4,17.6H10.8z"/></svg>
+    <img class="foot__anos" src="/assets/img/27-anos.webp" alt="27 anos, desde 1999" width="400" height="161" loading="lazy">
+    <ul class="foot__redes">
+      <!-- Ícones: Font Awesome Free 6.4.0, CC BY 4.0, https://fontawesome.com/license/free -->
+      <li><a href="https://www.instagram.com/viriatoeviriato/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+      <li><a href="https://www.facebook.com/viriatoeviriato/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/channel/UCH5G0RJTgG5tnzRQPfaAtCg" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/company/viriatoeviriato" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></li>
+    </ul>
+  </div>
+
+  <div class="foot__col foot__info">
+    <p>Viriato &amp; Viriato S.A.<br>Z.I. de Barrô - Biscato, Aptd. 63 3754-001<br>Barrô - Águeda, Portugal</p>
+    <p><a href="tel:+351234640399">+351 234 640 399 *</a><br><a href="mailto:hello@viriato.com.pt">hello@viriato.com.pt</a></p>
+    <p><strong>2025 - 2026</strong>. Viriato &amp; Viriato S.A.<br>Todos os direitos reservados.<br>* Chamada para a rede fixa nacional</p>
+    <ul>
+      <li><a href="https://viriato.com.pt/pt/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></li>
+      <li><a href="https://viriato.com.pt/pt/politica-de-cookies" target="_blank" rel="noopener">Política de cookies</a></li>
+      <li><a href="https://viriato.com.pt/pt/acessibilidade" target="_blank" rel="noopener">Declaração de Acessibilidade e Usabilidade</a></li>
+      <li><a href="https://viriato.com.pt/media/iefp.pdf" target="_blank" rel="noopener">Estágios Profissionais IEFP Portugal 2030</a></li>
+      <li><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações online</a></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="mobilecta" href="#proposta">Entrar em contacto<svg class="ico"><use href="#arrow"/></svg></a>
+
+<!-- Formulário de proposta (um só passo) -->
+<template id="tpl-form">
+  <form class="pform" novalidate>
+    <p class="pform__title">Entrar em contacto</p>
+
+    <fieldset class="pform__pane">
+      <legend class="sr-only">Os seus contactos</legend>
+      <label class="fld"><span>Nome</span><input name="nome" type="text" autocomplete="name" required></label>
+      <label class="fld"><span>Empresa</span><input name="empresa" type="text" autocomplete="organization" required></label>
+      <label class="fld"><span>Email profissional</span><input name="email" type="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+"></label>
+      <label class="fld"><span>Telefone / WhatsApp <em>opcional</em></span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label class="fld"><span>Número de frações <em>opcional</em></span><input name="fracoes" type="text" inputmode="numeric" autocomplete="off"></label>
+      <label class="fld"><span>Fase do projeto <em>opcional</em></span><select name="fase"><option value="">Escolher</option><option>Terreno ou estudo</option><option>Em licenciamento</option><option>Licenciado</option><option>Em construção</option><option>Concluído</option></select></label>
+      <label class="chk"><input type="checkbox" name="rgpd" required><span>Aceito que a Viriato use estes dados para responder ao meu pedido.</span></label>
+      <button class="btn btn--light btn--block" type="submit">Enviar<svg class="ico"><use href="#arrow"/></svg></button>
+    </fieldset>
+
+    <div class="pform__done" role="status" tabindex="-1" hidden>
+      <p class="pform__title">Pedido recebido.</p>
+      <p class="muted">Obrigado. Respondemos em 24 horas com os próximos passos.</p>
+    </div>
+
+    <p class="pform__err" role="alert" hidden></p>
+  </form>
+</template>
+
+<script src="/assets/vendor/lenis-1.3.32.min.js" defer></script>
+<script src="/script.js" defer></script>
+<script src="/segmentos.js" defer></script>
+</body>
+</html>

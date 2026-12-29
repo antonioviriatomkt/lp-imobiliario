@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renders, visitas virtuais e design gráfico para imobiliário · Viriato</title>
+<meta name="description" content="Renders, visitas virtuais e design gráfico ao nível dos seus empreendimentos. Reforçamos a sua equipa em cada lançamento.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Renders, visitas virtuais e design gráfico para imobiliário · Viriato">
+<meta property="og:description" content="Renders, visitas virtuais e design gráfico ao nível dos seus empreendimentos. Reforçamos a sua equipa em cada lançamento.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/segmentos.css">
+</head>
+<body class="pg-imagem">
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<!-- Logótipo, reutilizado via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 126 131"><path d="M73.1,26.8l33.3,14L95.1,55.9L73.1,26.8z M52.7,0.1L42.3,13.6L84.5,70l-31.1,41.3L11.2,55.1l-11,14.7L46,131h13.8l35.2-46.8 l20.4,26.5L125.7,97l-20-27l17.5-23.3l-5.9-20.5L52.7,0.1z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="logo" href="#top" aria-label="Viriato"><svg><use href="#logo"/></svg></a>
+    <div class="topbar__ctas">
+      <a class="btn btn--ghost btn--caps btn--wa" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20tenho%20um%20empreendimento%20para%20lan%C3%A7ar." target="_blank" rel="noopener" data-track="whatsapp_topbar" aria-label="Falar por WhatsApp"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg><span class="hide-sm">WhatsApp</span></a>
+      <a class="btn btn--light btn--caps" href="#proposta">Entrar em contacto</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- Abertura. Alternativas ao título: «O seu próximo empreendimento, visto antes de existir.» / «A qualidade da obra começa na imagem.» -->
+  <section class="abre" aria-labelledby="h-abre">
+    <picture class="abre__img"><source media="(max-width: 760px)" srcset="/assets/img/obras/torre-tel.webp"><img src="/assets/img/obras/torre.webp" srcset="/assets/img/obras/torre-p.webp 900w, /assets/img/obras/torre.webp 2400w" sizes="100vw" alt="Casas em madeira entre pinheiros, com piscina, na Comporta" width="2400" height="1440" fetchpriority="high"></picture>
+    <div class="abre__txt">
+      <h1 id="h-abre">Visuais icónicos para <span>empreendimentos icónicos</span></h1>
+      <p class="lead">Renders, visitas virtuais e design gráfico ao nível dos seus empreendimentos.</p>
+      <a class="btn btn--primary" href="#proposta"><span>Entrar em contacto</span><svg class="ico"><use href="#arrow"/></svg></a>
+    </div>
+    <p class="credito"><strong>Torre</strong>, Vanguard Properties</p>
+  </section>
+
+  <!-- Renders -->
+  <section class="sec" aria-labelledby="h-renders">
+    <div class="wrap">
+      <div class="shead">
+        <h2 id="h-renders">Renders</h2>
+        <p class="lead">Luz, materiais e detalhe, tal como o projeto os pensou.</p>
+      </div>
+    </div>
+    <div class="marcas" data-evento="render_ver">
+      <div class="marcas__tabs" role="tablist" aria-label="Renders por empreendimento">
+        <button type="button" role="tab" id="r-vh" aria-controls="i-vh" aria-selected="true" data-cor="196, 152, 107" data-sobre="rgb(11, 18, 32)" data-promotor="VA Properties">Villa Heaven</button>
+        <button type="button" role="tab" id="r-to" aria-controls="i-to" aria-selected="false" data-cor="62, 74, 54" data-sobre="#fff" data-promotor="Vanguard Properties">Torre</button>
+        <button type="button" role="tab" id="r-ep" aria-controls="i-ep" aria-selected="false" data-cor="122, 126, 172" data-sobre="rgb(11, 18, 32)" data-promotor="UP Investments">Evergreen Pure</button>
+        <button type="button" role="tab" id="r-sg" aria-controls="i-sg" aria-selected="false" data-cor="79, 53, 43" data-sobre="#fff" data-promotor="VA Properties">Serralves Garden</button>
+        <button type="button" role="tab" id="r-ap" aria-controls="i-ap" aria-selected="false" data-cor="82, 74, 36" data-sobre="#fff" data-promotor="VA Properties">Atlantic Pearl</button>
+        <button type="button" role="tab" id="r-ac" aria-controls="i-ac" aria-selected="false" data-cor="208, 200, 194" data-sobre="rgb(11, 18, 32)" data-promotor="VA Properties">Andrade Corvo 4</button>
+        <button type="button" role="tab" id="r-sa" aria-controls="i-sa" aria-selected="false" data-cor="0, 69, 74" data-sobre="#fff" data-promotor="Salgueiros Investimentos">Sal Avenida</button>
+      </div>
+      <div class="folhas folhas--render" role="tabpanel" id="i-vh" aria-labelledby="r-vh" tabindex="0">
+        <img src="/assets/img/renders/vh-6.webp" srcset="/assets/img/renders/vh-6-p.webp 878w, /assets/img/renders/vh-6.webp 1631w" sizes="calc(1.568 * clamp(250px, 40vw, 560px))" alt="Piscina e sala exterior à noite" width="1631" height="1040" loading="lazy">
+        <img src="/assets/img/renders/vh-17.webp" srcset="/assets/img/renders/vh-17-p.webp 792w, /assets/img/renders/vh-17.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Sala de pé-direito duplo com ripado em madeira" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/vh-5.webp" srcset="/assets/img/renders/vh-5-p.webp 674w, /assets/img/renders/vh-5.webp 1252w" sizes="calc(1.204 * clamp(250px, 40vw, 560px))" alt="Fachada sobre a piscina, de dia" width="1252" height="1040" loading="lazy">
+        <img src="/assets/img/renders/vh-21.webp" srcset="/assets/img/renders/vh-21-p.webp 560w, /assets/img/renders/vh-21.webp 1040w" sizes="calc(1.000 * clamp(250px, 40vw, 560px))" alt="Escada em caracol em madeira, vista de cima" width="1040" height="1040" loading="lazy">
+        <img src="/assets/img/renders/vh-14.webp" srcset="/assets/img/renders/vh-14-p.webp 792w, /assets/img/renders/vh-14.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Mesa de jantar sob a janela alta" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/vh-20.webp" srcset="/assets/img/renders/vh-20-p.webp 931w, /assets/img/renders/vh-20.webp 1729w" sizes="calc(1.663 * clamp(250px, 40vw, 560px))" alt="Terraço na cobertura com refeição ao ar livre" width="1729" height="1040" loading="lazy">
+      </div>
+      <div class="folhas folhas--render" role="tabpanel" id="i-to" aria-labelledby="r-to" tabindex="0" hidden>
+        <img src="/assets/img/renders/to-1.webp" srcset="/assets/img/renders/to-1-p.webp 792w, /assets/img/renders/to-1.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Piscina e casa em madeira entre pinheiros" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/to-8.webp" srcset="/assets/img/renders/to-8-p.webp 792w, /assets/img/renders/to-8.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Quarto com cabeceira em palhinha e luz da manhã" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/to-14.webp" srcset="/assets/img/renders/to-14-p.webp 792w, /assets/img/renders/to-14.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Alpendre com luz filtrada pela cobertura em madeira" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/to-6.webp" srcset="/assets/img/renders/to-6-p.webp 792w, /assets/img/renders/to-6.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Cozinha com ilha em azulejo amarelo" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/to-11.webp" srcset="/assets/img/renders/to-11-p.webp 792w, /assets/img/renders/to-11.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Sala com sofá em pele e candeeiro em fibra" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/to-13.webp" srcset="/assets/img/renders/to-13-p.webp 792w, /assets/img/renders/to-13.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Quarto com painel em madeira e vista para o pinhal" width="1471" height="1040" loading="lazy">
+      </div>
+      <div class="folhas folhas--render" role="tabpanel" id="i-ep" aria-labelledby="r-ep" tabindex="0" hidden>
+        <img src="/assets/img/renders/ep-1.webp" srcset="/assets/img/renders/ep-1-p.webp 792w, /assets/img/renders/ep-1.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Sala com cozinha em espaço aberto" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ep-2.webp" srcset="/assets/img/renders/ep-2-p.webp 792w, /assets/img/renders/ep-2.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Fachada do edifício à luz do dia" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ep-3.webp" srcset="/assets/img/renders/ep-3-p.webp 793w, /assets/img/renders/ep-3.webp 1472w" sizes="calc(1.415 * clamp(250px, 40vw, 560px))" alt="Quarto com cabeceira estofada e toucador" width="1472" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ep-4.webp" srcset="/assets/img/renders/ep-4-p.webp 698w, /assets/img/renders/ep-4.webp 1297w" sizes="calc(1.247 * clamp(250px, 40vw, 560px))" alt="Jardins privados nas traseiras do edifício" width="1297" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ep-5.webp" srcset="/assets/img/renders/ep-5-p.webp 396w, /assets/img/renders/ep-5.webp 735w" sizes="calc(0.707 * clamp(250px, 40vw, 560px))" alt="Cozinha com estante curva em madeira" width="735" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ep-6.webp" srcset="/assets/img/renders/ep-6-p.webp 793w, /assets/img/renders/ep-6.webp 1472w" sizes="calc(1.415 * clamp(250px, 40vw, 560px))" alt="Sala de um T1 com zona de refeições" width="1472" height="1040" loading="lazy">
+      </div>
+      <div class="folhas folhas--render" role="tabpanel" id="i-sg" aria-labelledby="r-sg" tabindex="0" hidden>
+        <img src="/assets/img/renders/sg-9.webp" srcset="/assets/img/renders/sg-9-p.webp 747w, /assets/img/renders/sg-9.webp 1387w" sizes="calc(1.334 * clamp(250px, 40vw, 560px))" alt="Pátio com zona de estar junto à fachada em travertino" width="1387" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sg-1.webp" srcset="/assets/img/renders/sg-1-p.webp 448w, /assets/img/renders/sg-1.webp 832w" sizes="calc(0.800 * clamp(250px, 40vw, 560px))" alt="Fachada em travertino com varandas ajardinadas" width="832" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sg-10.webp" srcset="/assets/img/renders/sg-10-p.webp 1008w, /assets/img/renders/sg-10.webp 1873w" sizes="calc(1.801 * clamp(250px, 40vw, 560px))" alt="Sala ampla com varanda a toda a largura" width="1873" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sg-2.webp" srcset="/assets/img/renders/sg-2-p.webp 747w, /assets/img/renders/sg-2.webp 1387w" sizes="calc(1.334 * clamp(250px, 40vw, 560px))" alt="Entrada do edifício entre jardins" width="1387" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sg-14.webp" srcset="/assets/img/renders/sg-14-p.webp 560w, /assets/img/renders/sg-14.webp 1040w" sizes="calc(1.000 * clamp(250px, 40vw, 560px))" alt="Jardim privado com ciprestes" width="1040" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sg-17.webp" srcset="/assets/img/renders/sg-17-p.webp 996w, /assets/img/renders/sg-17.webp 1849w" sizes="calc(1.778 * clamp(250px, 40vw, 560px))" alt="Cozinha com ilha em pedra clara" width="1849" height="1040" loading="lazy">
+      </div>
+      <div class="folhas folhas--render" role="tabpanel" id="i-ap" aria-labelledby="r-ap" tabindex="0" hidden>
+        <img src="/assets/img/renders/ap-5.webp" srcset="/assets/img/renders/ap-5-p.webp 840w, /assets/img/renders/ap-5.webp 1560w" sizes="calc(1.500 * clamp(250px, 40vw, 560px))" alt="Terraço com jacuzzi ao pôr do sol, com vista para o mar" width="1560" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ap-3.webp" srcset="/assets/img/renders/ap-3-p.webp 560w, /assets/img/renders/ap-3.webp 1040w" sizes="calc(1.000 * clamp(250px, 40vw, 560px))" alt="Moradia e piscina ao fim do dia" width="1040" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ap-7.webp" srcset="/assets/img/renders/ap-7-p.webp 904w, /assets/img/renders/ap-7.webp 1678w" sizes="calc(1.613 * clamp(250px, 40vw, 560px))" alt="Sala com lareira e cortinas a toda a altura" width="1678" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ap-2.webp" srcset="/assets/img/renders/ap-2-p.webp 840w, /assets/img/renders/ap-2.webp 1560w" sizes="calc(1.500 * clamp(250px, 40vw, 560px))" alt="Fachada iluminada ao anoitecer" width="1560" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ap-12.webp" srcset="/assets/img/renders/ap-12-p.webp 840w, /assets/img/renders/ap-12.webp 1560w" sizes="calc(1.500 * clamp(250px, 40vw, 560px))" alt="Quarto com saída para a piscina" width="1560" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ap-20.webp" srcset="/assets/img/renders/ap-20-p.webp 560w, /assets/img/renders/ap-20.webp 1040w" sizes="calc(1.000 * clamp(250px, 40vw, 560px))" alt="Deck em madeira junto à piscina" width="1040" height="1040" loading="lazy">
+      </div>
+      <div class="folhas folhas--render" role="tabpanel" id="i-ac" aria-labelledby="r-ac" tabindex="0" hidden>
+        <img src="/assets/img/renders/ac-9.webp" srcset="/assets/img/renders/ac-9-p.webp 769w, /assets/img/renders/ac-9.webp 1427w" sizes="calc(1.372 * clamp(250px, 40vw, 560px))" alt="Sala revestida a madeira com estante iluminada" width="1427" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ac-1.webp" srcset="/assets/img/renders/ac-1-p.webp 373w, /assets/img/renders/ac-1.webp 694w" sizes="calc(0.667 * clamp(250px, 40vw, 560px))" alt="Fachada do edifício vista da rua" width="694" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ac-3.webp" srcset="/assets/img/renders/ac-3-p.webp 892w, /assets/img/renders/ac-3.webp 1656w" sizes="calc(1.592 * clamp(250px, 40vw, 560px))" alt="Sala de jantar com mesa em pedra" width="1656" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ac-11.webp" srcset="/assets/img/renders/ac-11-p.webp 439w, /assets/img/renders/ac-11.webp 815w" sizes="calc(0.784 * clamp(250px, 40vw, 560px))" alt="Pátio interior com zona de estar" width="815" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ac-4.webp" srcset="/assets/img/renders/ac-4-p.webp 767w, /assets/img/renders/ac-4.webp 1425w" sizes="calc(1.370 * clamp(250px, 40vw, 560px))" alt="Quarto com luz natural" width="1425" height="1040" loading="lazy">
+        <img src="/assets/img/renders/ac-12.webp" srcset="/assets/img/renders/ac-12-p.webp 732w, /assets/img/renders/ac-12.webp 1359w" sizes="calc(1.307 * clamp(250px, 40vw, 560px))" alt="Sala com estante escura e painel em madeira" width="1359" height="1040" loading="lazy">
+      </div>
+      <div class="folhas folhas--render" role="tabpanel" id="i-sa" aria-labelledby="r-sa" tabindex="0" hidden>
+        <img src="/assets/img/renders/sa-3.webp" srcset="/assets/img/renders/sa-3-p.webp 791w, /assets/img/renders/sa-3.webp 1470w" sizes="calc(1.413 * clamp(250px, 40vw, 560px))" alt="Sala de jantar de um T3 duplex" width="1470" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sa-16.webp" srcset="/assets/img/renders/sa-16-p.webp 560w, /assets/img/renders/sa-16.webp 1040w" sizes="calc(1.000 * clamp(250px, 40vw, 560px))" alt="Fachada à noite" width="1040" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sa-4.webp" srcset="/assets/img/renders/sa-4-p.webp 792w, /assets/img/renders/sa-4.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Terraço com zona de estar" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sa-7.webp" srcset="/assets/img/renders/sa-7-p.webp 792w, /assets/img/renders/sa-7.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Sala e cozinha em espaço aberto" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sa-12.webp" srcset="/assets/img/renders/sa-12-p.webp 792w, /assets/img/renders/sa-12.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Cozinha com ilha em mármore" width="1471" height="1040" loading="lazy">
+        <img src="/assets/img/renders/sa-1.webp" srcset="/assets/img/renders/sa-1-p.webp 792w, /assets/img/renders/sa-1.webp 1471w" sizes="calc(1.414 * clamp(250px, 40vw, 560px))" alt="Quarto com roupeiro em vidro" width="1471" height="1040" loading="lazy">
+      </div>
+      <div class="marcas__pe">
+        <p class="marcas__nome"><strong>Villa Heaven</strong>, VA Properties</p>
+        <div class="setas"><button type="button" aria-label="Imagens anteriores"><svg class="ico"><use href="#arrow"/></svg></button><button type="button" aria-label="Imagens seguintes"><svg class="ico"><use href="#arrow"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital: visita virtual, app de vendas, landing page e Marketing Suite -->
+  <section class="sec visita" aria-labelledby="h-visita">
+    <div class="shead">
+      <h2 id="h-visita">Experiências digitais</h2>
+      <p class="lead">Entre numa casa que ainda não existe e apresente o projeto com uma app de vendas, uma landing page e uma Marketing Suite.</p>
+    </div>
+    <div class="visita__quadro" data-src="https://panopliaurbana.vshow.pt/varandasdomoinho/T3plus/" data-title="Visita virtual ao T3+ do Varandas do Moinho">
+      <img src="/assets/img/obras/v-show-varandas.webp" srcset="/assets/img/obras/v-show-varandas-p.webp 900w, /assets/img/obras/v-show-varandas.webp 1920w" sizes="100vw" alt="Entrada do apartamento T3+ na visita virtual" width="1920" height="1080" loading="lazy">
+      <button class="visita__entrar" type="button"><span class="btn btn--light">Entrar na visita<svg class="ico"><use href="#arrow"/></svg></span></button>
+    </div>
+    <div class="visita__pe credito">
+      <p><strong>Visita virtual V-SHOW®</strong>, Varandas do Moinho T3+, Panóplia Urbana. No computador, no telemóvel ou com óculos VR.</p>
+      <a href="https://panopliaurbana.vshow.pt/varandasdomoinho/T3plus/" target="_blank" rel="noopener">Abrir em ecrã inteiro</a>
+    </div>
+    <div class="pecas">
+      <figure class="peca">
+        <div class="peca__img"><div class="janela"><video class="janela__video" src="/assets/video/sales-app.mp4" poster="/assets/video/sales-app.webp" width="960" height="600" muted loop playsinline preload="none" aria-label="App de vendas: escolher o edifício, filtrar as casas disponíveis e abrir a planta de cada uma"></video></div></div>
+        <figcaption class="credito"><strong>App de vendas</strong></figcaption>
+      </figure>
+      <figure class="peca">
+        <div class="peca__img"><div class="janela"><div class="janela__pagina"><img src="/assets/img/brochuras/landing-natura-village.webp?v=2" alt="Site do Natura Village, percorrido do topo até à localização" width="960" height="5220" loading="lazy"></div></div></div>
+        <figcaption class="credito"><strong>Landing page</strong>, Natura Village</figcaption>
+      </figure>
+      <figure class="peca">
+        <div class="peca__img"><div class="janela"><div class="janela__suite" role="img" aria-label="Marketing Suite da VA Properties: cinco empreendimentos lado a lado e, ao abrir o Villa Heaven, a brochura, a visita virtual, as imagens e os vídeos">
+          <img src="/assets/img/brochuras/suite-fundo.webp" alt="" width="960" height="600" loading="lazy">
+          <div class="suite__faixa"><img src="/assets/img/brochuras/suite-faixa.webp" alt="" width="1087" height="517" loading="lazy"></div>
+          <img class="suite__projeto" src="/assets/img/brochuras/suite-villa-heaven.webp" alt="" width="960" height="600" loading="lazy">
+        </div></div></div>
+        <figcaption class="credito"><strong>Marketing Suite</strong>, VA Properties</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Design gráfico -->
+  <section class="sec" aria-labelledby="h-design">
+    <div class="wrap">
+      <div class="shead">
+        <h2 id="h-design">Design gráfico</h2>
+        <p class="lead">Identidade, logótipo, brochura e materiais de venda com o mesmo cuidado das imagens.</p>
+      </div>
+    </div>
+    <div class="marcas">
+      <div class="marcas__tabs" role="tablist" aria-label="Brochuras por empreendimento">
+        <button type="button" role="tab" id="t-vh" aria-controls="p-vh" aria-selected="true" data-cor="196, 152, 107" data-sobre="rgb(11, 18, 32)" data-promotor="VA Properties">Villa Heaven</button>
+        <button type="button" role="tab" id="t-ep" aria-controls="p-ep" aria-selected="false" data-cor="122, 126, 172" data-sobre="rgb(11, 18, 32)" data-promotor="UP Investments">Evergreen Pure</button>
+        <button type="button" role="tab" id="t-sg" aria-controls="p-sg" aria-selected="false" data-cor="79, 53, 43" data-sobre="#fff" data-promotor="VA Properties">Serralves Garden</button>
+        <button type="button" role="tab" id="t-nv" aria-controls="p-nv" aria-selected="false" data-cor="198, 186, 134" data-sobre="rgb(11, 18, 32)" data-promotor="Byliving">Natura Village</button>
+      </div>
+      <div class="folhas" role="tabpanel" id="p-vh" aria-labelledby="t-vh" tabindex="0">
+        <img src="/assets/img/brochuras/vh-1.webp" alt="Capa da brochura Villa Heaven" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/vh-3.webp" srcset="/assets/img/brochuras/vh-3-p.webp 700w, /assets/img/brochuras/vh-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-5.webp" srcset="/assets/img/brochuras/vh-5-p.webp 700w, /assets/img/brochuras/vh-5.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-8.webp" srcset="/assets/img/brochuras/vh-8-p.webp 700w, /assets/img/brochuras/vh-8.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-20.webp" srcset="/assets/img/brochuras/vh-20-p.webp 700w, /assets/img/brochuras/vh-20.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/vh-7.webp" srcset="/assets/img/brochuras/vh-7-p.webp 700w, /assets/img/brochuras/vh-7.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Villa Heaven" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="folhas" role="tabpanel" id="p-ep" aria-labelledby="t-ep" tabindex="0" hidden>
+        <img src="/assets/img/brochuras/ep-1.webp" alt="Capa da brochura Evergreen Pure" width="700" height="910" loading="lazy">
+        <img src="/assets/img/brochuras/ep-13.webp" srcset="/assets/img/brochuras/ep-13-p.webp 700w, /assets/img/brochuras/ep-13.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Evergreen Pure" width="1300" height="845" loading="lazy">
+        <img src="/assets/img/brochuras/ep-3.webp" srcset="/assets/img/brochuras/ep-3-p.webp 700w, /assets/img/brochuras/ep-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Evergreen Pure" width="1300" height="845" loading="lazy">
+        <img src="/assets/img/brochuras/ep-16.webp" srcset="/assets/img/brochuras/ep-16-p.webp 700w, /assets/img/brochuras/ep-16.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Evergreen Pure" width="1300" height="845" loading="lazy">
+        <img src="/assets/img/brochuras/ep-20.webp" srcset="/assets/img/brochuras/ep-20-p.webp 700w, /assets/img/brochuras/ep-20.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Evergreen Pure" width="1300" height="845" loading="lazy">
+        <img src="/assets/img/brochuras/ep-2.webp" srcset="/assets/img/brochuras/ep-2-p.webp 700w, /assets/img/brochuras/ep-2.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Evergreen Pure" width="1300" height="845" loading="lazy">
+      </div>
+      <div class="folhas" role="tabpanel" id="p-sg" aria-labelledby="t-sg" tabindex="0" hidden>
+        <img src="/assets/img/brochuras/sg-1.webp" alt="Capa da brochura Serralves Garden" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/sg-4.webp" srcset="/assets/img/brochuras/sg-4-p.webp 700w, /assets/img/brochuras/sg-4.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-5.webp" srcset="/assets/img/brochuras/sg-5-p.webp 700w, /assets/img/brochuras/sg-5.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-16.webp" srcset="/assets/img/brochuras/sg-16-p.webp 700w, /assets/img/brochuras/sg-16.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-10.webp" srcset="/assets/img/brochuras/sg-10-p.webp 700w, /assets/img/brochuras/sg-10.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/sg-3.webp" srcset="/assets/img/brochuras/sg-3-p.webp 700w, /assets/img/brochuras/sg-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Serralves Garden" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="folhas" role="tabpanel" id="p-nv" aria-labelledby="t-nv" tabindex="0" hidden>
+        <img src="/assets/img/brochuras/nv-1.webp" alt="Capa da brochura Natura Village" width="700" height="892" loading="lazy">
+        <img src="/assets/img/brochuras/nv-3.webp" srcset="/assets/img/brochuras/nv-3-p.webp 700w, /assets/img/brochuras/nv-3.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-4.webp" srcset="/assets/img/brochuras/nv-4-p.webp 700w, /assets/img/brochuras/nv-4.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-10.webp" srcset="/assets/img/brochuras/nv-10-p.webp 700w, /assets/img/brochuras/nv-10.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-14.webp" srcset="/assets/img/brochuras/nv-14-p.webp 700w, /assets/img/brochuras/nv-14.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+        <img src="/assets/img/brochuras/nv-5.webp" srcset="/assets/img/brochuras/nv-5-p.webp 700w, /assets/img/brochuras/nv-5.webp 1300w" sizes="(max-width:760px) 92vw, 52vw" alt="Páginas da brochura Natura Village" width="1300" height="827" loading="lazy">
+      </div>
+      <div class="marcas__pe">
+        <p class="marcas__nome"><strong>Villa Heaven</strong>, VA Properties</p>
+        <div class="setas"><button type="button" aria-label="Páginas anteriores"><svg class="ico"><use href="#arrow"/></svg></button><button type="button" aria-label="Páginas seguintes"><svg class="ico"><use href="#arrow"/></svg></button></div>
+      </div>
+    </div>
+    <div class="ident">
+      <div class="ident__quadro">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/img/identidade/mar-p.webp" width="1240" height="1515">
+          <img class="ident__foto" src="/assets/img/identidade/mar.webp" srcset="/assets/img/identidade/mar-m.webp 1400w, /assets/img/identidade/mar.webp 2348w" sizes="(min-width: 1449px) 1180px, 84vw" alt="Praia vista de cima, com o mar a chegar à areia" width="2348" height="1424" loading="lazy">
+        </picture>
+        <span class="ident__tinta" aria-hidden="true"></span>
+        <span class="ident__logo" role="img" aria-label="Logótipo Villa Heaven, A Perfect Living"></span>
+      </div>
+      <div class="ident__cores" role="group" aria-label="Ver o logótipo nas cores da marca">
+        <button type="button" aria-pressed="false" data-ton="mar" style="--t: #a3c0d1">Mar <span>#A3C0D1</span></button>
+        <button type="button" aria-pressed="false" data-ton="espuma" style="--t: #f0ebeb">Espuma <span>#F0EBEB</span></button>
+        <button type="button" aria-pressed="false" data-ton="areia" style="--t: #b9966e">Areia <span>#B9966E</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clientes -->
+  <section class="sec" aria-labelledby="h-clientes">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 id="h-clientes">27 anos de experiência</h2>
+      </header>
+      <ul class="logos">
+        <li><img src="/assets/img/clientes/vanguard-properties.webp" alt="Vanguard Properties" width="480" height="109" style="--w:166px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/am48.svg" alt="AM48" width="180" height="38" style="--w:187px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/va-properties.svg" alt="VA Properties" width="1644" height="378" style="--w:179px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/up-investments.svg" alt="UP Investments" width="301" height="53" style="--w:205px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/salgueiros-investimentos.webp" alt="Salgueiros Investimentos" width="480" height="127" style="--w:167px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/loureiro-firm.svg" alt="Loureiro Firm" width="171" height="49" style="--w:161px" loading="lazy"></li>
+        <li><img src="/assets/img/clientes/varandas-do-moinho.webp" alt="Varandas do Moinho, da Panóplia Urbana" width="520" height="107" style="--w:190px" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Reforço da equipa -->
+  <section class="sec sec--band" aria-labelledby="h-reforco">
+    <div class="band">
+      <div class="wrap reforco">
+        <div>
+          <h2 id="h-reforco">Reforçamos a sua equipa</h2>
+          <p>A estratégia é sua. Nós criamos o que a sua equipa e os seus parceiros precisam para a pôr em prática.</p>
+        </div>
+        <ul>
+          <li>Vários lançamentos ao mesmo tempo, e a equipa é a mesma.</li>
+          <li>Mediadoras e investidores precisam de material completo e atual.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objeções -->
+  <section class="sec" aria-labelledby="h-obj">
+    <div class="wrap">
+      <h2 id="h-obj" class="sr-only">Dúvidas frequentes antes de começar</h2>
+      <div class="obj obj--2">
+        <article class="card">
+          <p class="card__q">«Já temos agência.»</p>
+          <p>Trabalhamos ao lado dela, nos renders, na visita virtual e no design.</p>
+        </article>
+        <article class="card">
+          <p class="card__q">«Vendemos através de mediadoras.»</p>
+          <p>Preparamos o material para que todas apresentem o projeto da mesma forma.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-final">
+    <div class="final">
+     <div class="final__in">
+      <div class="final__copy">
+        <h2 id="h-final">Qual é o próximo lançamento?</h2>
+        <p class="lead">Marque 30 minutos. Levamos 2 ou 3 ideias concretas para o projeto.</p>
+        <a class="btn btn--ghost" href="https://wa.me/351966226908?text=Ol%C3%A1%2C%20gostava%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-track="whatsapp_final"><svg class="ico"><use href="#wa"/></svg>Prefere falar já? WhatsApp</a>
+      </div>
+      <div class="formcard" id="proposta">
+        <div data-form-slot="final"></div>
+      </div>
+     </div>
+    </div>
+  </section>
+
+  <section class="sec sec--last" aria-labelledby="h-faq">
+    <div class="wrap faqwrap">
+      <header class="sec__head">
+        <h2 id="h-faq">Perguntas frequentes</h2>
+      </header>
+      <div class="faq">
+        <details><summary>Quanto custa?</summary><p>O valor varia muito de projeto para projeto. Depende sobretudo das peças, do número de imagens e do calendário. Depois do primeiro contacto, recebe uma proposta detalhada.</p></details>
+        <details><summary>Preparam material para as mediadoras?</summary><p>Sim. Entregamos os materiais prontos a usar pela sua equipa e pelas mediadoras com quem trabalha.</p></details>
+        <details><summary>Quantas revisões estão incluídas?</summary><p>Duas rondas de revisão por peça.</p></details>
+        <details><summary>Trabalham fora de Portugal?</summary><p>Sim, remotamente. Quando é preciso estar no local, avaliamos em conjunto.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé: o mesmo de viriato.com.pt -->
+<footer class="foot">
+  <nav class="foot__col foot__nav" aria-label="Site da Viriato">
+    <ul>
+      <li><a href="https://viriato.com.pt/pt/servicos" target="_blank" rel="noopener">Think 360º</a></li>
+      <li><a href="https://viriato.com.pt/pt/servicos/v-show" target="_blank" rel="noopener">V-SHOW®</a></li>
+      <li><a href="https://viriato.com.pt/pt/servicos/imagens-cgi" target="_blank" rel="noopener">Imagens CGI</a></li>
+      <li><a href="https://viriato.com.pt/pt/servicos/maxview" target="_blank" rel="noopener">MAXVIEW®</a></li>
+      <li><a href="https://viriato.com.pt/pt/work" target="_blank" rel="noopener">Work</a></li>
+      <li><a href="https://viriato.com.pt/pt/sobre" target="_blank" rel="noopener">Viriato</a></li>
+      <li><a href="https://viriato.com.pt/pt/contactos" target="_blank" rel="noopener">Contactos</a></li>
+    </ul>
+  </nav>
+
+  <div class="foot__brand">
+    <img class="foot__bg" src="/assets/img/rodape.webp" alt="" width="800" height="800" loading="lazy">
+    <svg class="foot__logo" viewBox="0 0 126 186" role="img" aria-label="Viriato"><path d="M73.1,26.8l33.3,14L95.1,55.9L73.1,26.8z M52.7,0.1L42.3,13.6L84.5,70l-31.1,41.3L11.2,55.1l-11,14.7L46,131h13.8l35.2-46.8 l20.4,26.5L125.7,97l-20-27l17.5-23.3l-5.9-20.5L52.7,0.1z"/><path d="M107.5,176.8c0,2.5,0.8,4.7,2.6,6.5c1.7,1.8,3.9,2.7,6.5,2.7c2.6,0,4.8-0.9,6.5-2.7c1.7-1.8,2.6-3.9,2.6-6.5 c0-2.6-0.9-4.7-2.6-6.5c-1.7-1.8-3.9-2.7-6.5-2.7c-2.6,0-4.8,0.9-6.5,2.7C108.4,172.1,107.5,174.3,107.5,176.8 M112.7,180.9 c-1-1.1-1.5-2.5-1.5-4.1c0-1.7,0.5-3,1.5-4.1c1-1.1,2.3-1.6,3.9-1.6c1.6,0,2.8,0.6,3.9,1.6c1,1.1,1.6,2.5,1.6,4.1 c0,1.7-0.5,3-1.6,4.1c-1,1.1-2.3,1.6-3.9,1.6C115,182.6,113.7,182,112.7,180.9 M87.8,171.3h5.5v14.3h3.6v-14.3h5.6v-3.2H87.8V171.3z M75.8,172.5l2.6,6.1h-5.1L75.8,172.5z M70.4,185.6l1.7-4.1h7.4l1.7,4.1h3.8L77.6,168h-3.5l-7.5,17.6H70.4z M60.8,168.1h-3.6v17.5 h3.6V168.1z M38.9,171.2h4.3c1.6,0,2.6,0.8,2.6,2.1c0,1.4-1,2.1-2.6,2.1h-4.3V171.2z M38.9,185.6v-7.1h3l5.1,7.1h4.2l-5.4-7.5 c2.3-0.7,3.6-2.5,3.6-4.9c0-1.5-0.5-2.8-1.6-3.7c-1.1-1-2.6-1.5-4.4-1.5h-8.1v17.5H38.9z M27.7,168.1h-3.6v17.5h3.6V168.1z M10.8,185.7l7.4-17.6h-3.9l-5.1,12.6L4,168.1H0l7.4,17.6H10.8z"/></svg>
+    <img class="foot__anos" src="/assets/img/27-anos.webp" alt="27 anos, desde 1999" width="400" height="161" loading="lazy">
+    <ul class="foot__redes">
+      <!-- Ícones: Font Awesome Free 6.4.0, CC BY 4.0, https://fontawesome.com/license/free -->
+      <li><a href="https://www.instagram.com/viriatoeviriato/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+      <li><a href="https://www.facebook.com/viriatoeviriato/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/channel/UCH5G0RJTgG5tnzRQPfaAtCg" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/company/viriatoeviriato" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></li>
+    </ul>
+  </div>
+
+  <div class="foot__col foot__info">
+    <p>Viriato &amp; Viriato S.A.<br>Z.I. de Barrô - Biscato, Aptd. 63 3754-001<br>Barrô - Águeda, Portugal</p>
+    <p><a href="tel:+351234640399">+351 234 640 399 *</a><br><a href="mailto:hello@viriato.com.pt">hello@viriato.com.pt</a></p>
+    <p><strong>2025 - 2026</strong>. Viriato &amp; Viriato S.A.<br>Todos os direitos reservados.<br>* Chamada para a rede fixa nacional</p>
+    <ul>
+      <li><a href="https://viriato.com.pt/pt/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></li>
+      <li><a href="https://viriato.com.pt/pt/politica-de-cookies" target="_blank" rel="noopener">Política de cookies</a></li>
+      <li><a href="https://viriato.com.pt/pt/acessibilidade" target="_blank" rel="noopener">Declaração de Acessibilidade e Usabilidade</a></li>
+      <li><a href="https://viriato.com.pt/media/iefp.pdf" target="_blank" rel="noopener">Estágios Profissionais IEFP Portugal 2030</a></li>
+      <li><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações online</a></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="mobilecta" href="#proposta">Entrar em contacto<svg class="ico"><use href="#arrow"/></svg></a>
+
+<!-- Formulário de proposta (um só passo) -->
+<template id="tpl-form">
+  <form class="pform" novalidate>
+    <p class="pform__title">Entrar em contacto</p>
+
+    <fieldset class="pform__pane">
+      <legend class="sr-only">Os seus contactos</legend>
+      <label class="fld"><span>Nome</span><input name="nome" type="text" autocomplete="name" required></label>
+      <label class="fld"><span>Empresa</span><input name="empresa" type="text" autocomplete="organization" required></label>
+      <label class="fld"><span>Email profissional</span><input name="email" type="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+"></label>
+      <label class="fld"><span>Telefone / WhatsApp <em>opcional</em></span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label class="chk"><input type="checkbox" name="rgpd" required><span>Aceito que a Viriato use estes dados para responder ao meu pedido.</span></label>
+      <button class="btn btn--light btn--block" type="submit">Enviar<svg class="ico"><use href="#arrow"/></svg></button>
+    </fieldset>
+
+    <div class="pform__done" role="status" tabindex="-1" hidden>
+      <p class="pform__title">Pedido recebido.</p>
+      <p class="muted">Obrigado. Respondemos em 24 horas com os próximos passos.</p>
+    </div>
+
+    <p class="pform__err" role="alert" hidden></p>
+  </form>
+</template>
+
+<script src="/assets/vendor/lenis-1.3.32.min.js" defer></script>
+<script src="/script.js" defer></script>
+<script src="/segmentos.js" defer></script>
+</body>
+</html>

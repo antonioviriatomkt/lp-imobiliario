@@ -1,0 +1,201 @@
+/* Viriato · páginas por público (imagem, venda, inicio, arquitetura).
+   Usa os tokens de styles.css; aqui só está o que é novo. */
+
+/* ---------- abertura: um render em ecrã inteiro, com o título no céu ---------- */
+.pg-imagem .topbar { position: fixed; inset: 0 0 auto; transition: background-color .3s var(--ease), backdrop-filter .3s var(--ease); }
+.pg-imagem .topbar.is-top { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.abre { position: relative; min-height: max(100svh, 620px); display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+.abre__img { position: absolute; inset: 0; z-index: -1; }
+.abre__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.abre__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--c1), .62) 0%, rgba(var(--c1), .34) 48%, rgba(var(--c1), 0) 68%, rgba(var(--c1), .6) 100%); }
+.abre__txt { width: 100%; max-width: var(--max); margin: 0 auto; padding: clamp(112px, 15svh, 168px) var(--pad) 0; }
+.abre h1 { font-size: var(--fs-xl); line-height: 1.1; letter-spacing: var(--track); max-width: 21em; }
+.abre .lead { color: #fff; font-weight: 400; margin: var(--s-md) 0 var(--s-lg); max-width: 56ch; }
+.abre .credito { width: 100%; max-width: var(--max); margin: auto auto 0; padding: var(--s-lg) var(--pad); text-align: right; }
+@media (prefers-reduced-motion: no-preference) {
+  .abre__img img { animation: assenta 1.8s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes assenta { from { transform: scale(1.05); } }
+}
+
+/* nome da obra e do promotor, por baixo de cada imagem */
+.credito { font-size: var(--fs-s); line-height: 1.5; color: var(--ink-2); }
+.credito strong { color: #fff; font-weight: 500; }
+
+/* ---------- cabeçalho de secção: título à esquerda, frase à direita ---------- */
+.shead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-md) var(--gut); align-items: end; margin-bottom: var(--s-xl); }
+.shead .lead { max-width: 46ch; }
+
+/* ---------- renders ---------- */
+.obras { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-lg) var(--gut); max-width: 1400px; margin: 0 auto; }
+.obra { grid-column: span 12; margin: 0; display: flex; flex-direction: column; gap: var(--s-sm); }
+.obra picture, .obra > img { display: block; flex: 1; min-height: 0; }
+.obra img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); }
+.obra--larga img { aspect-ratio: 2 / 1; }
+.obra--7 { grid-column: span 7; }
+.obra--5 { grid-column: span 5; }
+.obra--7 img { aspect-ratio: 7 / 5; }
+.obra--5 img { aspect-ratio: auto; position: absolute; inset: 0; }
+.obra--5 picture { position: relative; }
+.obras-sec { padding-inline: var(--gut); }
+.obras-sec .shead { max-width: calc(var(--max) - 2 * var(--pad)); margin-inline: auto; }
+
+/* ---------- visita virtual: só carrega quando se entra ---------- */
+.visita { padding-inline: var(--gut); }
+.visita .shead { max-width: calc(var(--max) - 2 * var(--pad)); margin-inline: auto; }
+.visita__quadro { position: relative; max-width: 1400px; margin: 0 auto; aspect-ratio: 16 / 9; max-height: 86svh; width: 100%; border-radius: var(--r-lg); overflow: hidden; background: #000; }
+.visita__quadro img, .visita__quadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.visita__entrar { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: linear-gradient(180deg, rgba(var(--c1), .1), rgba(var(--c1), .5)); display: grid; place-items: center; cursor: pointer; font: inherit; color: #fff; }
+.visita__entrar .btn { pointer-events: none; }
+.visita__entrar:hover .btn { background: #e6edf2; }
+.visita__quadro.is-open img, .visita__quadro.is-open .visita__entrar { display: none; }
+.visita__pe { max-width: 1400px; margin: var(--s-sm) auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-xs) var(--s-md); }
+
+/* ---------- design gráfico: cada empreendimento traz a sua cor ---------- */
+.marcas { --cor: 196, 152, 107; --sobre: rgb(var(--c1)); padding: var(--s-lg) 0; margin: 0 var(--gut); border-radius: var(--r-lg); background: rgb(var(--cor)); color: var(--sobre); overflow: hidden; transition: background-color .7s cubic-bezier(.22, 1, .36, 1), color .4s var(--ease); }
+@media (min-width: 1449px) { .marcas { max-width: 1400px; margin-inline: auto; } }
+.marcas__tabs { display: flex; gap: var(--s-xs); overflow-x: auto; scrollbar-width: none; padding: 4px var(--s-lg); }
+.marcas__tabs::-webkit-scrollbar, .folhas::-webkit-scrollbar { display: none; }
+.marcas__tabs button { flex: none; min-height: 44px; padding: 0 18px; border-radius: var(--r); border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; font: inherit; font-size: var(--fs-s); font-weight: 500; cursor: pointer; }
+.marcas__tabs button:hover { border-color: currentColor; }
+.marcas__tabs [aria-selected="true"] { background: var(--sobre); border-color: var(--sobre); color: rgb(var(--cor)); }
+.marcas :focus-visible { outline-color: currentColor; }
+/* capa e páginas todas à mesma altura, como uma brochura aberta em cima da mesa */
+.folhas { --alt: clamp(210px, 33vw, 470px); display: flex; gap: var(--s-md); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--s-lg); scrollbar-width: none; padding: var(--s-lg); }
+.folhas img { flex: none; height: var(--alt); width: auto; max-width: none; scroll-snap-align: start; border-radius: 3px; box-shadow: 0 14px 34px rgba(11, 18, 32, .28); }
+.marcas__pe { display: flex; justify-content: space-between; align-items: center; gap: var(--s-md); padding: 0 var(--s-lg); font-size: var(--fs-m); }
+.marcas__pe strong { font-weight: 500; }
+.setas { display: flex; gap: var(--s-xs); }
+.setas button { width: 46px; height: 46px; border-radius: var(--r); border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.setas button:hover { border-color: currentColor; }
+.setas button:disabled { opacity: .35; cursor: default; }
+.setas button:first-child svg { transform: scaleX(-1); }
+
+/* renders: maiores do que as páginas, com os cantos das outras imagens */
+.folhas--render { --alt: clamp(250px, 40vw, 560px); }
+.folhas--render img { border-radius: var(--r); box-shadow: none; }
+
+/* peças que acompanham a brochura */
+.pecas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); max-width: calc(1400px + 2 * var(--gut)); margin: var(--gut) auto 0; padding: 0 var(--gut); }
+.peca { display: flex; flex-direction: column; margin: 0; gap: var(--s-sm); }
+.peca__img { aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; display: grid; place-items: center; background: var(--grad-principal); }
+.peca__img > img { width: 100%; height: 100%; object-fit: cover; }
+.janela { width: 86%; border-radius: var(--r-sm); overflow: hidden; background: #e9e4dd; box-shadow: 0 18px 44px rgba(0, 0, 0, .4); }
+.janela::before { content: ""; display: block; height: 18px; background: radial-gradient(circle at 12px 50%, #9c9489 3px, transparent 3.6px), radial-gradient(circle at 24px 50%, #9c9489 3px, transparent 3.6px), radial-gradient(circle at 36px 50%, #9c9489 3px, transparent 3.6px); }
+.janela img { width: 100%; height: auto; }
+
+/* ---------- reforço da equipa ---------- */
+.reforco { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-xl) var(--gut); align-items: start; }
+.reforco h2 + p { margin-top: var(--s-md); max-width: 34ch; font-size: var(--fs-l); font-weight: 300; line-height: 1.45; color: var(--ink-2); }
+.reforco ul { list-style: none; margin: 0; padding: 0; }
+.reforco li { padding: var(--s-md) 0; border-top: 1px solid var(--line-2); }
+
+/* legenda das imagens do mosaico: compensa a escala para se ler sempre ao mesmo tamanho */
+.proof__tile figcaption, .proof__nome { position: absolute; left: calc(20px / var(--k, 1)); bottom: calc(18px / var(--k, 1)); font-size: calc(14px / var(--k, 1)); line-height: 1.4; color: #fff; text-shadow: 0 1px 12px rgba(11, 18, 32, .75); }
+
+@media (max-width: 1000px) {
+  .shead, .reforco { grid-template-columns: 1fr; }
+  .pecas { grid-template-columns: 1fr; }
+  .peca__img { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 760px) {
+  .abre h1 { font-size: clamp(27px, 7.6vw, 36px); line-height: 1.16; }
+  .abre__txt { padding-top: 104px; }
+  .abre .btn { width: 100%; }
+  .abre__img img { object-position: 50% 100%; }
+  .obras { row-gap: var(--s-lg); }
+  .obra--7, .obra--5 { grid-column: span 12; }
+  .obra--larga img, .obra--7 img { aspect-ratio: 4 / 3; }
+  .obra--5 img { position: static; aspect-ratio: 4 / 5; }
+  .obras-sec .shead, .visita .shead { padding-inline: var(--pad); }
+  .visita__quadro { aspect-ratio: 4 / 5; }
+  .folhas { --alt: 58vw; }
+}
+@media (prefers-reduced-motion: reduce) { .marcas { transition: none; } }
+
+/* ---------- filme em largura total (arquitetura) ---------- */
+.filme { max-width: 1400px; margin: 0 auto; }
+.filme .vsl__frame { flex: none; aspect-ratio: 16 / 9; max-height: 86svh; }
+
+/* ---------- campo de escolha no formulário (início) ---------- */
+.fld select { width: 100%; height: 48px; padding: 0 16px; border-radius: var(--r); border: 1px solid var(--line-2); background: rgb(24, 41, 62); color: #fff; font: inherit; font-size: var(--fs-m); letter-spacing: inherit; }
+.fld select:focus { border-color: rgba(255, 255, 255, .6); outline: none; }
+
+
+/* título do mosaico legível sobre qualquer imagem central */
+.proof__tile--main::after { content: ""; position: absolute; inset: 0; background: rgba(var(--c1), .38); }
+.proof__tile--main .proof__nome { z-index: 1; }
+.pg-inicio .hero .lead { text-wrap: balance; }
+
+/* página dentro da janela: percorre-se sozinha, com paragens, e volta ao topo */
+.janela__pagina { aspect-ratio: 1280 / 800; overflow: hidden; }
+.janela .janela__pagina img { width: 100%; height: auto; aspect-ratio: auto; object-fit: initial; }
+@media (prefers-reduced-motion: no-preference) {
+  .janela__pagina img { animation: percorrer 19.7s cubic-bezier(.45, 0, .2, 1) infinite paused; will-change: transform; }
+  .janela__pagina.is-on img { animation-play-state: running; }
+}
+@keyframes percorrer {
+  0%, 8.12% { transform: translateY(0); }
+  14.72%, 21.32% { transform: translateY(-12.931%); }
+  29.95%, 35.53% { transform: translateY(-36.494%); }
+  40.10%, 46.70% { transform: translateY(-43.678%); }
+  54.31%, 60.41% { transform: translateY(-60.201%); }
+  64.97%, 71.57% { transform: translateY(-68.391%); }
+  80.20%, 87.82% { transform: translateY(-88.506%); }
+  100% { transform: translateY(0); }
+}
+
+/* Marketing Suite na janela: a faixa de projetos corre para o lado e abre o Villa Heaven */
+.janela__suite { position: relative; aspect-ratio: 1280 / 800; overflow: hidden; }
+.janela__suite > img { position: absolute; inset: 0; height: 100%; }
+.suite__faixa { position: absolute; left: 2.344%; top: 12%; width: 95.312%; height: 86.125%; overflow: hidden; }
+.janela .suite__faixa img { width: 118.77%; max-width: none; }
+.suite__projeto { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .suite__faixa img { animation: suite-faixa 16s cubic-bezier(.45, 0, .2, 1) infinite paused; will-change: transform; }
+  .suite__projeto { animation: suite-projeto 16s ease-in-out infinite paused; will-change: opacity; }
+  .janela__suite.is-on img { animation-play-state: running; }
+}
+@keyframes suite-faixa {
+  0%, 11.25% { transform: translateX(0); }
+  25.00%, 35.00% { transform: translateX(-15.804%); }
+  48.75%, 100% { transform: translateX(0); }
+}
+@keyframes suite-projeto {
+  0%, 56.25% { opacity: 0; }
+  60.62%, 91.25% { opacity: 1; }
+  96.25%, 100% { opacity: 0; }
+}
+
+/* duas objeções em vez de três */
+@media (min-width: 761px) { .obj--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* vídeo da App de vendas na mesma janela */
+.janela__video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; object-fit: cover; }
+
+/* o título da abertura parte sempre antes de «empreendimentos icónicos» */
+.abre h1 span { display: inline-block; }
+
+/* na secção digital, as três janelas alinham com a visita virtual */
+.visita .pecas { max-width: 1400px; margin-top: var(--s-xl); padding: 0; }
+
+/* identidade Villa Heaven: a paleta sai da fotografia; cada cor inunda o quadro e mostra o logótipo sobre ela */
+.ident { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 14vw, 200px); gap: var(--gut); margin: var(--gut) var(--gut) 0; }
+@media (min-width: 1449px) { .ident { max-width: 1400px; margin-inline: auto; } }
+.ident__quadro { position: relative; aspect-ratio: 1900 / 1152; border-radius: var(--r-lg); overflow: hidden; isolation: isolate; }
+.ident__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ident__tinta { position: absolute; inset: 0; background: var(--tinta, #a3c0d1); clip-path: inset(0 0 0 100%); transition: clip-path .8s cubic-bezier(.22, 1, .36, 1), background-color .5s var(--ease); }
+.ident__logo { position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 501.08 / 256.47; transform: translate(-50%, -50%); background: #fff; -webkit-mask: url(/assets/img/identidade/villa-heaven.svg) center / contain no-repeat; mask: url(/assets/img/identidade/villa-heaven.svg) center / contain no-repeat; transition: background-color .5s var(--ease); }
+.ident[data-ton] .ident__tinta { clip-path: inset(0); }
+.ident[data-ton="espuma"] .ident__logo { background: #b9966e; }
+.ident__cores { display: grid; gap: var(--gut); }
+.ident__cores button { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px; padding: var(--s-md); border: 0; border-radius: var(--r); background: var(--t); color: rgb(var(--c1)); font: inherit; font-size: var(--fs-s); font-weight: 500; text-align: left; cursor: pointer; }
+.ident__cores span { font-weight: 400; }
+.ident__cores [aria-pressed="true"] { box-shadow: inset 0 0 0 2px rgb(var(--c1)), 0 0 0 2px var(--t); }
+@media (max-width: 760px) {
+  .ident { grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); }
+  .ident__quadro { aspect-ratio: 860 / 1051; }
+  .ident__logo { width: 64%; }
+  .ident__cores { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-sm); }
+  .ident__cores button { min-height: 104px; padding: var(--s-sm); }
+}
+@media (prefers-reduced-motion: reduce) { .ident__tinta, .ident__logo { transition: none; } }
