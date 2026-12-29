@@ -23,6 +23,7 @@ Mesmo sistema visual; o que é novo está em `segmentos.css` e `segmentos.js`. `
 | `/arquitetura` | Ateliês | Imagens com crédito do arquiteto, visita virtual e filme |
 
 - Renders: `assets/img/obras/`, das páginas Work de viriato.com.pt. Brochuras: `assets/img/brochuras/`, da Marketing Suite (viriato.com.pt/aw).
+- Logótipos: `assets/img/marcas/`, tirados das brochuras.
 - V-SHOW® leva sempre o símbolo ®.
 - Cabeçalho, rodapé e formulário repetem-se em cada página: uma alteração tem de ser feita em todas.
 

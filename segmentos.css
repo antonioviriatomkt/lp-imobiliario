@@ -182,3 +182,12 @@
 
 /* o título da abertura parte sempre antes de «empreendimentos icónicos» */
 .abre h1 span { display: inline-block; }
+
+/* na secção digital, as três janelas alinham com a visita virtual */
+.visita .pecas { max-width: 1400px; margin-top: var(--s-xl); padding: 0; }
+
+/* logótipos: cada um na cor da sua marca */
+.logotipos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); max-width: calc(1400px + 2 * var(--gut)); margin: var(--gut) auto 0; padding: 0 var(--gut); }
+.logotipos li { aspect-ratio: 3 / 2; display: grid; place-items: center; border-radius: var(--r); background: rgb(var(--cor)); }
+.logotipos img { width: var(--w); height: auto; }
+@media (max-width: 760px) { .logotipos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-sm); } }
