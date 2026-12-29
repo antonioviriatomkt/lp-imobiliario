@@ -50,6 +50,7 @@
 .visita__quadro.is-open img, .visita__quadro.is-open .visita__entrar { display: none; }
 .visita__pe { max-width: 1400px; margin: var(--s-sm) auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-xs) var(--s-md); }
 
+.visita__nome { max-width: 1400px; margin: 0 auto var(--s-sm); }
 /* visita em ecrã inteiro no telemóvel, por cima da página */
 .tem-pop { overflow: hidden; }
 .pop { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); border: 0; background: rgb(var(--c1)); color: #fff; }
@@ -190,7 +191,7 @@
 .abre h1 span { display: inline-block; }
 
 /* na secção digital, as três janelas alinham com a visita virtual */
-.visita .pecas { max-width: 1400px; margin-top: var(--s-xl); padding: 0; }
+.visita .pecas { max-width: 1400px; margin-top: var(--s-xl); padding: 0; row-gap: var(--s-lg); }
 
 /* identidade Villa Heaven: a paleta sai da fotografia; cada cor inunda o quadro e mostra o logótipo sobre ela */
 .ident { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 14vw, 200px); gap: var(--gut); margin: var(--gut) var(--gut) 0; }
