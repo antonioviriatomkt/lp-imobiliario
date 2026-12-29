@@ -186,8 +186,26 @@
 /* na secção digital, as três janelas alinham com a visita virtual */
 .visita .pecas { max-width: 1400px; margin-top: var(--s-xl); padding: 0; }
 
-/* logótipos: cada um na cor da sua marca */
-.logotipos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); max-width: calc(1400px + 2 * var(--gut)); margin: var(--gut) auto 0; padding: 0 var(--gut); }
-.logotipos li { aspect-ratio: 3 / 2; display: grid; place-items: center; border-radius: var(--r); background: rgb(var(--cor)); }
-.logotipos img { width: var(--w); height: auto; }
-@media (max-width: 760px) { .logotipos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-sm); } }
+/* identidade Villa Heaven: a paleta sai da fotografia; cada cor inunda o quadro e mostra o logótipo sobre ela */
+.ident { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 14vw, 200px); gap: var(--gut); margin: 0 var(--gut) var(--gut); }
+@media (min-width: 1449px) { .ident { max-width: 1400px; margin-inline: auto; } }
+.ident__quadro { position: relative; aspect-ratio: 1900 / 1152; border-radius: var(--r-lg); overflow: hidden; isolation: isolate; }
+.ident__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ident__quadro picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(var(--c1), .3), rgba(var(--c1), .24) 55%, transparent 75%); }
+.ident__tinta { position: absolute; inset: 0; background: var(--tinta, #a3c0d1); clip-path: inset(0 0 0 100%); transition: clip-path .8s cubic-bezier(.22, 1, .36, 1), background-color .5s var(--ease); }
+.ident__logo { position: absolute; left: 50%; top: 36%; width: 40%; aspect-ratio: 501.08 / 256.47; transform: translate(-50%, -50%); background: #fff; -webkit-mask: url(/assets/img/identidade/villa-heaven.svg) center / contain no-repeat; mask: url(/assets/img/identidade/villa-heaven.svg) center / contain no-repeat; transition: background-color .5s var(--ease), top .8s cubic-bezier(.22, 1, .36, 1); }
+.ident[data-ton] .ident__tinta { clip-path: inset(0); }
+.ident[data-ton] .ident__logo { top: 50%; }
+.ident[data-ton="espuma"] .ident__logo { background: #b9966e; }
+.ident__cores { display: grid; gap: var(--gut); }
+.ident__cores button { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px; padding: var(--s-md); border: 0; border-radius: var(--r); background: var(--t); color: rgb(var(--c1)); font: inherit; font-size: var(--fs-s); font-weight: 500; text-align: left; cursor: pointer; }
+.ident__cores span { font-weight: 400; }
+.ident__cores [aria-pressed="true"] { box-shadow: inset 0 0 0 2px rgb(var(--c1)), 0 0 0 2px var(--t); }
+@media (max-width: 760px) {
+  .ident { grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); }
+  .ident__quadro { aspect-ratio: 860 / 1051; }
+  .ident__logo { top: 24%; width: 64%; }
+  .ident__cores { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-sm); }
+  .ident__cores button { min-height: 104px; padding: var(--s-sm); }
+}
+@media (prefers-reduced-motion: reduce) { .ident__tinta, .ident__logo { transition: none; } }

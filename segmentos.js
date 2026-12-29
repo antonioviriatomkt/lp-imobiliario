@@ -36,6 +36,26 @@
     document.querySelectorAll('.janela__video').forEach(v => { v.muted = true; film.observe(v); });
   }
 
+  // ---------- identidade: passar ou tocar numa cor pinta o quadro; tocar outra vez volta à fotografia ----------
+  document.querySelectorAll('.ident').forEach(box => {
+    const cores = [...box.querySelectorAll('.ident__cores button')];
+    let fixa = null;
+    const show = b => {
+      if (b) { box.style.setProperty('--tinta', b.style.getPropertyValue('--t')); box.dataset.ton = b.dataset.ton; }
+      else delete box.dataset.ton;
+    };
+    cores.forEach(b => {
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(b); });
+      b.addEventListener('click', () => {
+        fixa = fixa === b ? null : b;
+        cores.forEach(x => x.setAttribute('aria-pressed', String(x === fixa)));
+        show(fixa);
+        track('identidade_cor', { cor: b.dataset.ton });
+      });
+    });
+    box.querySelector('.ident__cores').addEventListener('pointerleave', () => show(fixa));
+  });
+
   // ---------- brochuras: um separador por empreendimento; o painel toma a cor da marca ----------
   document.querySelectorAll('.marcas').forEach(box => {
     const tabs = [...box.querySelectorAll('[role="tab"]')];
