@@ -1,8 +1,8 @@
 /* Viriato · LP imobiliário */
 (() => {
-  // Para onde vão os pedidos. Vazio = o formulário mostra a confirmação mas não envia nada
-  // (só regista na consola). Pôr aqui o endpoint do CRM / webhook quando existir.
-  const ENDPOINT = '';
+  // Para onde vão os pedidos: <body data-endpoint="…">, posto por publicar.py nas páginas que vão para viriato.com.pt.
+  // Vazio (Vercel) = o formulário mostra a confirmação mas não envia nada (só regista na consola).
+  const ENDPOINT = document.body.dataset.endpoint || '';
 
   // ---------- UTMs e click IDs, guardados na sessão ----------
   const TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];

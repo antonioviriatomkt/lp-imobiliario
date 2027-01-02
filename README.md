@@ -7,10 +7,19 @@ Estática, sem build: `index.html` + `styles.css` + `script.js` + `assets/`. Dep
   gradientes `--grad-principal` e `--grad-orbes`, cantos 15/25 px, botões em pílula.
 - **Estrutura e copy:** documento «Viriato real estate LP: structure and copy proposal» (11 blocos; 1–5 página core, 6–11 página extendida).
 - **Formulário:** um só passo (nome, empresa, email, telefone opcional, consentimento). Envia JSON para
-  `ENDPOINT` em `script.js`; vazio = só mostra a confirmação. Guarda UTMs e click IDs. Eventos no `dataLayer`:
+  o `data-endpoint` do `<body>`; vazio = só mostra a confirmação. Guarda UTMs e click IDs. Eventos no `dataLayer`:
   `form_start`, `generate_lead`, `whatsapp_click`.
 - **VSL:** enquanto o corte de 2–3 min não existe, o leitor passa `assets/video/reel.mp4`. Trocar o `src` e o `poster` em `index.html`.
-- `noindex` ligado (meta + cabeçalho) até ir para o domínio final.
+- `noindex` ligado (meta + cabeçalho) na Vercel. A versão em viriato.com.pt é indexável.
+
+## viriato.com.pt/marketing-imobiliario
+`/imagem` publicada no site da Viriato. A Vercel fica como pré-visualização: o que entra em `main` não chega sozinho ao site.
+
+1. `python3 publicar.py` cria `dist/marketing-imobiliario.zip`.
+2. Extrair o zip em `httpdocs/` (Plesk) **e** em `public_html/` (Hostinger). Os dois servidores estão no ar e cada visita pode cair em qualquer um.
+3. Não apagar `segredo.php`, que só existe nos servidores (modelo: `viriato.com.pt/segredo.exemplo.php`).
+
+`pedido.php` cria o lead em «V — MQLs» no Notion e avisa por email com o serviço do próprio site. `visita.php` serve a visita V-SHOW® no telemóvel.
 
 ## Páginas por público
 Mesmo sistema visual; o que é novo está em `segmentos.css` e `segmentos.js`.
