@@ -87,7 +87,8 @@ try {
     $m->clear();
     $m->setMailType('text');
     if (empty($segredo['para'])) throw new RuntimeException('falta «para» em segredo.php');
-    $m->setTo($segredo['para']);
+    // pedidos de teste (email @example.com) avisam só o primeiro destinatário
+    $m->setTo(str_ends_with($email, '@example.com') ? [((array) $segredo['para'])[0]] : $segredo['para']);
     $m->setReplyTo($email, $nome);
     $m->setSubject("Novo lead do site: $empresa");
     $m->setMessage($texto . "\n\n" . ($pagina ? "Notion: $pagina" : 'Atenção: este lead não entrou no Notion. Adicionar à mão em V — MQLs.'));
