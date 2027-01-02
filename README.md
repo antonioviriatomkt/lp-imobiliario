@@ -17,6 +17,8 @@ Estática, sem build: `index.html` + `styles.css` + `script.js` + `assets/`. Dep
 
 1. `python3 publicar.py` cria `dist/marketing-imobiliario.zip`.
 2. Extrair o zip em `httpdocs/` (Plesk) **e** em `public_html/` (Hostinger). Os dois servidores estão no ar e cada visita pode cair em qualquer um.
+   Os dados estruturados (schema.org) e o `sitemap.xml` da pasta são gerados aqui; as perguntas vêm do HTML.
+   O `robots.txt` do site, nos dois servidores, tem de ter a linha `Sitemap: https://viriato.com.pt/marketing-imobiliario/sitemap.xml`.
 3. Não apagar `segredo.php`, que só existe nos servidores (modelo: `viriato.com.pt/segredo.exemplo.php`).
 
 `pedido.php` cria o lead em «V — MQLs» no Notion e avisa por email com o serviço do próprio site. `visita.php` serve a visita V-SHOW® no telemóvel.
