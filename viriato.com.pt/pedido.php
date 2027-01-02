@@ -71,6 +71,10 @@ if (!empty($segredo['notion_token'])) {
 $enviado = false;
 try {
     $raiz = dirname(__DIR__) . '/';
+    // as mesmas constantes do index.php do site
+    define('BASEURL', 'https://viriato.com.pt');
+    define('BASEAPI', BASEURL . '/api');
+    define('FULLACCESS', false);
     define('FCPATH', $raiz);
     chdir($raiz);
     require $raiz . 'cgi-bin/app/Config/Paths.php';
@@ -93,4 +97,4 @@ try {
     error_log('marketing-imobiliario: ' . $e->getMessage());
 }
 
-responde($pagina || $enviado ? 200 : 502, $pagina || $enviado);
+responde($pagina || $enviado ? 200 : 500, $pagina || $enviado);
