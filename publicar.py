@@ -5,7 +5,8 @@ python3 publicar.py  ->  dist/marketing-imobiliario/ e dist/marketing-imobiliari
 A pasta vai para httpdocs/ (Plesk) e public_html/ (Hostinger): os dois servidores estão no ar, atualizar sempre ambos.
 segredo.php (token do Notion e destinatários) só existe nos servidores: não o apagar ao atualizar.
 """
-import hashlib, re, shutil
+import hashlib, html as H, json, re, shutil
+from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
@@ -20,12 +21,42 @@ def troca(t, a, b):
     assert t.count(a) == 1, (t.count(a), a)
     return t.replace(a, b)
 
+def dados(t):  # dados estruturados (schema.org); título, descrição e perguntas vêm da própria página
+    texto = lambda x: H.unescape(re.sub(r'<[^>]+>', '', x)).strip()
+    titulo = texto(re.search(r'<title>(.*?)</title>', t)[1])
+    descricao = H.unescape(re.search(r'<meta name="description" content="([^"]*)"', t)[1])
+    perguntas = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', t)
+    assert perguntas
+    site, org = 'https://viriato.com.pt/', 'https://viriato.com.pt/#organization'
+    servicos = ['Renders de empreendimentos', 'Visitas virtuais V-SHOW®', 'Identidade e logótipo do empreendimento',
+                'Brochuras e materiais de venda', 'Landing pages de empreendimentos', 'Apps de vendas', 'Marketing Suite']
+    grafo = [
+        {'@type': 'Organization', '@id': org, 'name': 'Viriato', 'legalName': 'Viriato & Viriato S.A.', 'url': site,
+         'logo': site + 'images/android-icon-192x192.png', 'foundingDate': '1999',
+         'email': 'hello@viriato.com.pt', 'telephone': '+351234640399',
+         'address': {'@type': 'PostalAddress', 'streetAddress': 'Z.I. de Barrô - Biscato, Aptd. 63', 'postalCode': '3754-001',
+                     'addressLocality': 'Barrô, Águeda', 'addressCountry': 'PT'},
+         'sameAs': ['https://www.linkedin.com/company/viriatoeviriato', 'https://www.instagram.com/viriatoeviriato/',
+                    'https://www.facebook.com/viriatoeviriato/', 'https://www.youtube.com/channel/UCH5G0RJTgG5tnzRQPfaAtCg']},
+        {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': titulo, 'description': descricao, 'inLanguage': 'pt-PT',
+         'about': {'@id': URL + '#service'}, 'publisher': {'@id': org}, 'primaryImageOfPage': URL + 'assets/img/og.jpg'},
+        {'@type': 'Service', '@id': URL + '#service', 'name': 'Marketing imobiliário para promotores', 'serviceType': 'Marketing imobiliário',
+         'description': descricao, 'url': URL, 'provider': {'@id': org}, 'areaServed': {'@type': 'Country', 'name': 'Portugal'},
+         'audience': {'@type': 'BusinessAudience', 'audienceType': 'Promotores imobiliários'},
+         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Serviços para empreendimentos',
+                             'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n}} for n in servicos]}},
+        {'@type': 'FAQPage', '@id': URL + '#faq', 'inLanguage': 'pt-PT',
+         'mainEntity': [{'@type': 'Question', 'name': texto(q), 'acceptedAnswer': {'@type': 'Answer', 'text': texto(a)}} for q, a in perguntas]},
+    ]
+    return '<script type="application/ld+json">\n' + json.dumps({'@context': 'https://schema.org', '@graph': grafo}, ensure_ascii=False, indent=1).replace('</', '<\\/') + '\n</script>\n</head>'
+
 shutil.rmtree(RAIZ / 'dist', ignore_errors=True)
 DEST.mkdir(parents=True)
 html = local((RAIZ / 'imagem.html').read_text())
 html = troca(html, '<meta name="robots" content="noindex, nofollow">', f'<link rel="canonical" href="{URL}">')
 html = troca(html, f'content="/{PASTA}/assets/img/og.jpg"', f'content="{URL}assets/img/og.jpg">\n<meta property="og:url" content="{URL}"')
 html = troca(html, '<body class="pg-imagem">', f'<body class="pg-imagem" data-endpoint="/{PASTA}/pedido.php">')
+html = troca(html, '</head>', dados(html))
 # campo que só os robôs preenchem
 html = troca(html, '      <label class="fld"><span>Nome</span>', '      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>\n      <label class="fld"><span>Nome</span>')
 
@@ -46,6 +77,8 @@ for f in sorted(usados):
     (DEST / f).parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(RAIZ / f, DEST / f)
 (DEST / 'index.html').write_text(html)
+# mapa só desta página; o robots.txt do site tem de apontar para ele
+(DEST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}</loc><lastmod>{date.today()}</lastmod></url></urlset>\n')
 shutil.copyfile(RAIZ / 'viriato.com.pt/htaccess', DEST / '.htaccess')
 for f in ('visita.php', 'pedido.php'):
     shutil.copyfile(RAIZ / 'viriato.com.pt' / f, DEST / f)
